@@ -49,9 +49,7 @@ footer span:last-child { text-align: right; }
 .cover dl { display: grid; grid-template-columns: 30mm 34mm 1fr; gap: 6mm; margin: 7mm 0 8mm; }
 .page dt { color: var(--soft); font-size: 9.5pt; }
 .cover dd { font-weight: 600; }
-.sunrise { grid-area: 1 / 2 / 4; align-self: end; }
-.sunrise .paths { fill: none; stroke: var(--vermilion); stroke-width: 0.3; opacity: 0.6; }
-.sunrise circle { fill: var(--vermilion); }
+.logo { grid-area: 1 / 2 / 4; align-self: center; width: 42mm; height: 42mm; margin: -4mm 0 0 4mm; border-radius: 22%; }
 .cover + .help { margin-top: 4mm; }
 
 /* The sections share the free space on page 1 between them. */

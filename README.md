@@ -1,4 +1,8 @@
-# Irahanda
+<p align="center">
+  <img src="docs/logo.png" alt="Irahanda logo: a sun and a crescent moon above the name in Sinhala" width="200">
+</p>
+
+<h1 align="center">Irahanda</h1>
 
 Irahanda (ඉරහඳ, “Sun and Moon” in Sinhala) draws Vedic birth charts in the Sri Lankan style. It runs on Mac and Windows, in English and Sinhala, and needs no internet connection.
 

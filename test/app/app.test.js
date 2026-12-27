@@ -62,6 +62,7 @@ test('draws a chart, using the clock time Sri Lanka had in 1998', async () => {
   assert.equal(await page.locator('.charts svg').count(), 2);
   assert.equal(await page.locator('tbody tr').count(), 10); // the lagna and nine planets
   assert.equal(await page.locator('details').count(), 9);
+  assert.ok(await page.locator('.brand img').evaluate((image) => image.naturalWidth > 0)); // the logo
 });
 
 test('works in Sinhala and remembers the choice', async () => {
@@ -123,6 +124,7 @@ test('saves a three-page report, in the language of the app', async () => {
     assert.ok(pdf.startsWith('%PDF'));
     assert.equal(pdf.match(/\/Type\s*\/Page\b/g).length, 3);
     assert.ok(pdf.includes(`/Lang (${language})`));
+    assert.ok(pdf.includes('/DCTDecode')); // the logo, the only photo-like picture
   }
 });
 

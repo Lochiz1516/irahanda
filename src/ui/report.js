@@ -4,7 +4,6 @@
  * The report is part of the page but only visible when printing. See report.css.
  */
 
-import { svg } from './chart-drawing.js';
 import {
   birthDetails, bothCharts, el, highlights, isNow, planetTable, shortDate, table,
 } from './parts.js';
@@ -13,11 +12,12 @@ import { angle } from './text.js';
 const YEAR = 365.25 * 24 * 60 * 60 * 1000;
 const LINE_WIDTH = 174; // mm between the left and right margins, as in report.css
 
-/** The sun rising, with three planets on their paths. */
-const sunrise = () => svg('svg', { class: 'sunrise', viewBox: '0 0 60 31', 'aria-hidden': 'true' },
-  svg('path', { class: 'paths', d: 'M15 31a15 15 0 0 1 30 0M9 31a21 21 0 0 1 42 0M3 31a27 27 0 0 1 54 0' }),
-  svg('path', { class: 'sun', d: 'M21 31a9 9 0 0 1 18 0z' }),
-  ...[[19.4, 20.4], [40.5, 12.8], [16.5, 7.6]].map(([cx, cy]) => svg('circle', { cx, cy, r: 1.1 })));
+function logo() {
+  const image = el('img', 'logo');
+  image.src = 'images/logo.jpg';
+  image.alt = 'Irahanda';
+  return image;
+}
 
 function overview(shown, text) {
   const { name } = shown.birth;
@@ -28,7 +28,7 @@ function overview(shown, text) {
       el('h1', name.length > 28 ? 'long' : '', name || text.untitled),
       ...(name ? [el('p', 'kind', text.untitled)] : []),
       el('dl', '', ...[[text.date, date], [text.time, time], [text.place, place]].map(pair)),
-      sunrise()),
+      logo()),
     ...(shown.chart.repeatedTime ? [el('p', 'help', text.repeatedTime)] : []),
     el('dl', 'highlights', ...highlights(shown.chart, text).map(({ label, value, detail, help }) => (
       pair([label, value, el('small', '', detail), el('small', 'help', help)])))),

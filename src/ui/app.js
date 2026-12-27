@@ -23,7 +23,9 @@ async function savePdf(birth, chart) {
   const name = birth.name || text.untitled;
   const report = $('report');
   report.replaceChildren(...createReport({ birth, chart }, text));
-  await document.fonts.load('16px Yaldevi', report.textContent); // letters not used on screen yet
+  // Wait for letters that are not used on screen yet, and for the logo.
+  await document.fonts.load('16px Yaldevi', report.textContent);
+  await report.querySelector('.logo').decode();
   document.title = birth.name ? `${name} – ${text.untitled}` : name; // PDF readers show this
   const answer = await window.api.savePdf(name);
   document.title = 'Irahanda';
