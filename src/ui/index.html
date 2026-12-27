@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShiftKey</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="report.css" media="print">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <p class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M2 2h28v28H2zM11 2v28M21 2v28M2 11h28M2 21h28M2 2l9 9M30 2l-9 9M2 30l9-9M30 30l-9-9"/>
+      <path class="sun" d="M12.5 19a3.5 3.5 0 0 1 7 0z"/>
+    </svg>
+    <span>ShiftKey</span>
+  </p>
+  <div class="languages" role="group" aria-label="Language">
+    <button type="button" data-language="en" lang="en">English</button>
+    <button type="button" data-language="si" lang="si">සිංහල</button>
+  </div>
+</header>
+
+<main>
+  <form id="birth" novalidate autocomplete="off">
+    <h1 data-text="birthDetails"></h1>
+    <label><span data-text="name"></span><input id="name" maxlength="80"></label>
+    <label><span data-text="date"></span><input id="date" type="date" min="1800-01-01" max="2100-12-31"></label>
+    <label><span data-text="time"></span><input id="time" type="time"></label>
+    <div class="place">
+      <label for="place" data-text="place"></label>
+      <input id="place" role="combobox" aria-expanded="false" aria-autocomplete="list"
+        aria-controls="place-list" aria-describedby="place-hint">
+      <ul id="place-list" role="listbox" hidden></ul>
+      <p id="place-hint" class="hint" data-text="placeHint"></p>
+    </div>
+    <p id="problem" class="problem" role="alert"></p>
+    <button class="primary" data-text="draw"></button>
+  </form>
+
+  <section id="result"></section>
+</main>
+
+<article id="report"></article>
+</body>
+</html>

@@ -1,0 +1,96 @@
+# ShiftKey
+
+ShiftKey draws Vedic birth charts in the Sri Lankan style. It runs on Mac and Windows, in English and Sinhala, and needs no internet connection.
+
+![A rashi chart and a navamsa chart in the app](docs/shiftkey.png)
+
+## What it does
+
+- Draws the rashi and navamsa charts.
+- Shows the sign, position, nakshatra, pada and house of each planet.
+- Lists the Vimshottari dasha periods and their sub-periods, and marks the current one.
+- Finds about 50,000 birth places, including small Sri Lankan villages. The names are in English, and 135 Sri Lankan towns can also be typed in Sinhala.
+- Uses the clock time of that place and year. From October 1996 to April 2006, for example, Sri Lanka was 6 hours ahead of UTC, not 5½ as it is today. Ignoring this would move the lagna by about 7 degrees.
+- Saves a three-page PDF report in English or Sinhala, with short explanations and a timeline of the dasha periods.
+
+Birth details never leave your computer. The app shows the chart only and does not write predictions.
+
+![The same chart in Sinhala, with dark colours](docs/shiftkey-sinhala.png)
+
+![The first page of the PDF report, in English and in Sinhala](docs/report.png)
+
+## Install
+
+There is no ready-made download yet. To try the app now, run it from the code: see [Develop](#develop).
+
+## How the chart is calculated
+
+| | |
+|---|---|
+| Zodiac | Measured from the stars, with the Lahiri ayanamsa |
+| Rahu and Ketu | Mean position |
+| Houses | Each sign is one house, counted from the lagna |
+| Dasha | Vimshottari, with a year of 365.25 days |
+
+Other programs may use other settings. That mostly changes Rahu, Ketu and the dasha dates.
+
+### How accurate is it?
+
+The results were compared with two independent sources:
+
+- **Swiss Ephemeris**, for 2,000 random births from 1900 to 2032. The largest difference was 20 arcseconds for a planet (1/180 of a degree) and 0.4 for the lagna. Out of 18,000 positions, one fell in a different quarter: the Sun, right on the border between two.
+- **NASA JPL Horizons**, for 42 planet positions from 1915 to 2024. The largest difference was 9 arcseconds.
+
+Further back or ahead, the Moon can differ by about 1/50 of a degree.
+
+A smaller set of these comparisons runs with the tests.
+
+## Limits
+
+- Births from 1800 to 2100, in places up to 66° north or south.
+- The chart is only as good as the birth time. One minute moves the lagna by about a quarter of a degree and the dasha dates by several days.
+- Charts are not kept when you close the app. Save a PDF to keep one.
+- The Sinhala PDF looks and prints correctly, but text copied out of it can lose letters.
+
+## How it is built
+
+The app uses [Electron](https://www.electronjs.org), so the window is a web page and the calculations run in Node.js.
+
+| File | What it does |
+|---|---|
+| `src/core/time.js` | Turns the birth time into UTC, using the clock rules of that place and year |
+| `src/core/sky.js` | Finds the planets and the lagna |
+| `src/core/dasha.js` | Works out the dasha periods |
+| `src/core/chart.js` | Checks the birth details and puts the chart together |
+| `src/core/places.js` | Searches the list of places |
+| `src/main.js` | Opens the window and does the work it asks for |
+| `src/preload.cjs` | The only link between the two: three functions |
+| `src/ui/` | The window and the PDF report, in both languages |
+| `data/places.json` | The places, made by `scripts/build-places.js` |
+
+The window cannot read files or use Node.js. It can only call those three functions.
+
+## Develop
+
+You need [Node.js](https://nodejs.org) 22.13 or newer.
+
+```bash
+npm install
+npm start          # open the app
+npm test           # check the calculations
+npm run test:app   # open the app and use it like a person would
+npm run lint       # look for mistakes in the code
+npm run build      # make the installers, in dist/
+```
+
+After every push, GitHub builds the app on a Mac and on Windows and runs all of these checks. Pushing a tag such as `v1.0.0` also publishes the installers.
+
+## Credits
+
+Made by [Rajith Lochana](https://github.com/Lochiz1516), with:
+
+- Places: [GeoNames](https://www.geonames.org), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The list was shortened, and seven Sinhala names were corrected.
+- Planet positions: [Astronomy Engine](https://github.com/cosinekitty/astronomy) by Don Cross, MIT License.
+- Font: [Yaldevi](https://github.com/mooniak/yaldevi-font) by The Yaldevi Project Authors, [SIL Open Font License](src/ui/fonts/LICENSE.txt).
+
+The code is available under the [MIT License](LICENSE).

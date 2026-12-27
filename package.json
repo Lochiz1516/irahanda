@@ -1,0 +1,70 @@
+{
+  "name": "shiftkey",
+  "productName": "ShiftKey",
+  "version": "1.0.0",
+  "description": "An offline Vedic birth chart app for Mac and Windows, in English and Sinhala.",
+  "author": "Rajith Lochana",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "src/main.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "electron .",
+    "lint": "eslint .",
+    "test": "node --test \"test/unit/*.test.js\"",
+    "test:app": "node --test \"test/app/*.test.js\"",
+    "build": "electron-builder --publish never"
+  },
+  "dependencies": {
+    "astronomy-engine": "^2.1.19"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "playwright-core": "^1.66.1"
+  },
+  "build": {
+    "appId": "io.github.lochiz1516.shiftkey",
+    "copyright": "Copyright © 2026 Rajith Lochana",
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "files": [
+      "src/**/*",
+      "data/places.json",
+      "!node_modules/astronomy-engine/astronomy.browser*",
+      "!node_modules/astronomy-engine/astronomy.min.js"
+    ],
+    "mac": {
+      "category": "public.app-category.lifestyle",
+      "identity": "-",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ]
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

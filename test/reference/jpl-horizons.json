@@ -1,0 +1,11 @@
+{
+  "about": "Apparent longitudes from the equinox of date, seen from the centre of the Earth, from NASA JPL Horizons (https://ssd.jpl.nasa.gov/horizons/), quantity 31. Degrees.",
+  "rows": [
+    {"utc": "1915-06-01T03:20Z", "longitudes": {"sun": 69.5615167, "moon": 294.956544, "mars": 34.4847713, "mercury": 92.7964847, "jupiter": 354.9694414, "venus": 42.0448795, "saturn": 92.3803242}},
+    {"utc": "1948-02-04T00:00Z", "longitudes": {"sun": 314.0828827, "moon": 247.0034904, "mars": 153.0672474, "mercury": 332.3352287, "jupiter": 261.8902318, "venus": 350.6161885, "saturn": 139.6590424}},
+    {"utc": "1975-08-17T21:45Z", "longitudes": {"sun": 144.3604163, "moon": 280.1621093, "mars": 61.8654924, "mercury": 160.0387182, "jupiter": 24.6879069, "venus": 159.0498955, "saturn": 116.7156808}},
+    {"utc": "1998-04-03T16:15Z", "longitudes": {"sun": 13.7068413, "moon": 101.6675824, "mars": 22.9657102, "mercury": 18.9169065, "jupiter": 343.7898211, "venus": 327.3588856, "saturn": 22.1062888}},
+    {"utc": "2010-11-21T09:30Z", "longitudes": {"sun": 238.9591162, "moon": 55.0098633, "mars": 257.5756732, "mercury": 257.966628, "jupiter": 353.5071733, "venus": 207.7833869, "saturn": 193.6636833}},
+    {"utc": "2024-02-29T12:00Z", "longitudes": {"sun": 340.3876192, "moon": 214.4321347, "mars": 312.5299949, "mercury": 341.3801857, "jupiter": 41.229101, "venus": 315.8741115, "saturn": 339.8520949}}
+  ]
+}
