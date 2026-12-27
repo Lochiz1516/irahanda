@@ -15,7 +15,7 @@ function openWindow() {
     height: 860,
     minWidth: 760,
     minHeight: 560,
-    title: 'ShiftKey',
+    title: 'Irahanda',
     autoHideMenuBar: true,
     // Electron's safe defaults stay on: the page cannot use Node.js or read files.
     // It can only call the three functions listed in preload.cjs.
@@ -65,9 +65,9 @@ ipcMain.handle('save-pdf', async (event, name) => {
 });
 
 app.setAboutPanelOptions({
-  applicationName: 'ShiftKey',
+  applicationName: 'Irahanda',
   applicationVersion: app.getVersion(),
-  copyright: '© 2026 Rajith Lochana',
+  copyright: '© 2026 Rajith Lochana (ShiftKey)',
   credits: 'Places: GeoNames, CC BY 4.0. Planet positions: Astronomy Engine by Don Cross. '
     + 'Font: Yaldevi by The Yaldevi Project Authors.',
 });

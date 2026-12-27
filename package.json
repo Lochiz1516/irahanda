@@ -1,9 +1,12 @@
 {
-  "name": "shiftkey",
-  "productName": "ShiftKey",
+  "name": "irahanda",
+  "productName": "Irahanda",
   "version": "1.0.0",
   "description": "An offline Vedic birth chart app for Mac and Windows, in English and Sinhala.",
-  "author": "Rajith Lochana",
+  "author": {
+    "name": "Rajith Lochana (ShiftKey)",
+    "url": "https://github.com/Lochiz1516"
+  },
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -30,8 +33,8 @@
     "playwright-core": "^1.66.1"
   },
   "build": {
-    "appId": "io.github.lochiz1516.shiftkey",
-    "copyright": "Copyright © 2026 Rajith Lochana",
+    "appId": "io.github.lochiz1516.irahanda",
+    "copyright": "Copyright © 2026 Rajith Lochana (ShiftKey)",
     "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
     "files": [
       "src/**/*",

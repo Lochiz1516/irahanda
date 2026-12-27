@@ -116,6 +116,6 @@ export function createReport(shown, text) {
   const today = text.longDate(now.getFullYear(), now.getMonth() + 1, now.getDate());
   return pages.map((content, i) => el('section', 'page', ...content, el('footer', '',
     el('span', '', birth.name || text.untitled),
-    el('span', '', `ShiftKey, ${today}`),
+    el('span', '', text.madeWith(today)),
     el('span', '', `${i + 1} / ${pages.length}`))));
 }

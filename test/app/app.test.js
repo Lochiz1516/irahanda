@@ -2,7 +2,7 @@
  * Tests that open the real app and use it like a person would.
  *
  * They normally run the source code. To test a finished build instead, set
- * SHIFTKEY_APP to its program file.
+ * IRAHANDA_APP to its program file.
  */
 
 import assert from 'node:assert/strict';
@@ -13,14 +13,14 @@ import { after, before, beforeEach, test } from 'node:test';
 import { _electron } from 'playwright-core';
 
 const project = path.resolve(import.meta.dirname, '../..');
-const program = process.env.SHIFTKEY_APP && path.resolve(process.env.SHIFTKEY_APP);
+const program = process.env.IRAHANDA_APP && path.resolve(process.env.IRAHANDA_APP);
 
 let folder;
 let app;
 let page;
 
 before(async () => {
-  folder = await mkdtemp(path.join(os.tmpdir(), 'shiftkey-test-')); // keeps the tests' settings apart
+  folder = await mkdtemp(path.join(os.tmpdir(), 'irahanda-test-')); // keeps the tests' settings apart
   app = await _electron.launch({
     ...(program && { executablePath: program }),
     args: [...(program ? [] : [project]), `--user-data-dir=${folder}`],

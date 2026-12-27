@@ -26,7 +26,7 @@ async function savePdf(birth, chart) {
   await document.fonts.load('16px Yaldevi', report.textContent); // letters not used on screen yet
   document.title = birth.name ? `${name} – ${text.untitled}` : name; // PDF readers show this
   const answer = await window.api.savePdf(name);
-  document.title = 'ShiftKey';
+  document.title = 'Irahanda';
   report.replaceChildren();
   return answer;
 }

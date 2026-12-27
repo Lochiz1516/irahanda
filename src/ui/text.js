@@ -1,6 +1,7 @@
 /** Every word the app shows, in both languages, and how each language writes dates. */
 
 const en = {
+  appName: 'Irahanda',
   birthDetails: 'Birth details',
   name: 'Name (optional)',
   date: 'Date of birth',
@@ -41,6 +42,7 @@ const en = {
   age: 'Age',
   today: 'Today',
   calculation: 'How it was calculated',
+  madeWith: (date) => `Made with Irahanda on ${date}`,
   help: {
     lagna: 'The sign rising in the east at birth.',
     moonSign: 'The sign the Moon was in at birth.',
@@ -87,6 +89,7 @@ const en = {
 };
 
 const si = {
+  appName: 'ඉරහඳ',
   birthDetails: 'උපන් විස්තර',
   name: 'නම (අත්‍යවශ්‍ය නැත)',
   date: 'උපන් දිනය',
@@ -127,6 +130,7 @@ const si = {
   age: 'වයස',
   today: 'අද',
   calculation: 'ගණනය කළ ආකාරය',
+  madeWith: (date) => `${date} දින ඉරහඳ යෙදුමෙන් සාදන ලදී`,
   help: {
     lagna: 'උපතේදී නැගෙනහිරින් උදා වෙමින් තිබූ රාශිය.',
     moonSign: 'උපතේදී චන්ද්‍රයා සිටි රාශිය.',

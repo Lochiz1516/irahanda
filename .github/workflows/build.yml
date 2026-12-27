@@ -19,10 +19,10 @@ jobs:
         include:
           - name: Mac
             os: macos-latest
-            program: dist/mac-arm64/ShiftKey.app/Contents/MacOS/ShiftKey
+            program: dist/mac-arm64/Irahanda.app/Contents/MacOS/Irahanda
           - name: Windows
             os: windows-latest
-            program: dist/win-unpacked/ShiftKey.exe
+            program: dist/win-unpacked/Irahanda.exe
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -36,7 +36,7 @@ jobs:
       # Open the finished program and use it, to be sure that the build itself works.
       - run: npm run test:app
         env:
-          SHIFTKEY_APP: ${{ matrix.program }}
+          IRAHANDA_APP: ${{ matrix.program }}
       - uses: actions/upload-artifact@v7
         if: github.ref_type == 'tag'
         with:
@@ -57,7 +57,7 @@ jobs:
         with:
           path: installers
           merge-multiple: true
-      - run: gh release create "$GITHUB_REF_NAME" installers/* --title "ShiftKey $GITHUB_REF_NAME" --generate-notes
+      - run: gh release create "$GITHUB_REF_NAME" installers/* --title "Irahanda $GITHUB_REF_NAME" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

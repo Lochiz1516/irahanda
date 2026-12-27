@@ -1,8 +1,8 @@
-# ShiftKey
+# Irahanda
 
-ShiftKey draws Vedic birth charts in the Sri Lankan style. It runs on Mac and Windows, in English and Sinhala, and needs no internet connection.
+Irahanda (ඉරහඳ, “Sun and Moon” in Sinhala) draws Vedic birth charts in the Sri Lankan style. It runs on Mac and Windows, in English and Sinhala, and needs no internet connection.
 
-![A rashi chart and a navamsa chart in the app](docs/shiftkey.png)
+![A rashi chart and a navamsa chart in the app](docs/irahanda.png)
 
 ## What it does
 
@@ -15,7 +15,7 @@ ShiftKey draws Vedic birth charts in the Sri Lankan style. It runs on Mac and Wi
 
 Birth details never leave your computer. The app shows the chart only and does not write predictions.
 
-![The same chart in Sinhala, with dark colours](docs/shiftkey-sinhala.png)
+![The same chart in Sinhala, with dark colours](docs/irahanda-sinhala.png)
 
 ![The first page of the PDF report, in English and in Sinhala](docs/report.png)
 
@@ -25,7 +25,7 @@ There is no ready-made download yet. To try the app now, run it from the code: s
 
 ## How the chart is calculated
 
-| | |
+| Setting | Used here |
 |---|---|
 | Zodiac | Measured from the stars, with the Lahiri ayanamsa |
 | Rahu and Ketu | Mean position |
@@ -87,7 +87,7 @@ After every push, GitHub builds the app on a Mac and on Windows and runs all of 
 
 ## Credits
 
-Made by [Rajith Lochana](https://github.com/Lochiz1516), with:
+Made by [Rajith Lochana](https://github.com/Lochiz1516) (ShiftKey), with:
 
 - Places: [GeoNames](https://www.geonames.org), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The list was shortened, and seven Sinhala names were corrected.
 - Planet positions: [Astronomy Engine](https://github.com/cosinekitty/astronomy) by Don Cross, MIT License.
