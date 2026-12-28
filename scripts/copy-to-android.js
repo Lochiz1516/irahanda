@@ -16,6 +16,13 @@ for (const item of ['src/core', 'src/phone', 'src/ui', 'data/places.json']) {
 }
 await copy(new URL(import.meta.resolve('astronomy-engine')), 'src/core/astronomy-engine.js');
 
+// On a phone, the page has its own look and its own screens.
+const pageFile = new URL('src/ui/index.html', assets);
+const html = await readFile(pageFile, 'utf8');
+await writeFile(pageFile, html
+  .replace('<html lang="en">', '<html lang="en" class="phone" data-screen="form">')
+  .replace('</head>', '<link rel="stylesheet" href="../phone/phone.css" media="screen">\n</head>'));
+
 // Node.js finds a package by its name. A web page needs the path of a file.
 for (const name of ['chart.js', 'sky.js']) {
   const file = new URL(`src/core/${name}`, assets);

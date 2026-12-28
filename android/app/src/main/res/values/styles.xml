@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- The same colour as the top of the page, "paper" in style.css. -->
-    <color name="paper">#EEF3F2</color>
+    <!-- The background of the page, "paper" in src/phone/phone.css, and of the icon. -->
     <color name="night_sky">#0B1022</color>
+    <color name="gold">#F4BD55</color>
 
-    <style name="Irahanda" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">@color/paper</item>
-        <item name="android:statusBarColor">@color/paper</item>
-        <item name="android:navigationBarColor">@color/paper</item>
-        <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowLightNavigationBar">true</item>
+    <style name="Irahanda" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/night_sky</item>
+        <item name="android:statusBarColor">@color/night_sky</item>
+        <item name="android:navigationBarColor">@color/night_sky</item>
+        <item name="android:colorAccent">@color/gold</item>
     </style>
 </resources>

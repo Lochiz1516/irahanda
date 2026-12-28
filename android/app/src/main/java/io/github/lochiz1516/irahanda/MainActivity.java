@@ -18,6 +18,8 @@ import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 import androidx.webkit.WebViewAssetLoader;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -38,6 +40,9 @@ public final class MainActivity extends Activity {
     private static final int OLDEST_WEB_VIEW = 92; // from 2021; the Play Store keeps it up to date
 
     private WebView page;
+
+    /** Goes from the chart back to the form. Only set while the chart is open, since Android 13. */
+    private OnBackInvokedCallback backToForm;
 
     @SuppressLint("SetJavaScriptEnabled") // safe, because only the app's own files are shown
     @Override
@@ -67,6 +72,28 @@ public final class MainActivity extends Activity {
     protected void onSaveInstanceState(Bundle state) {
         super.onSaveInstanceState(state);
         page.saveState(state);
+    }
+
+    /** The Back button of the phone, before Android 13. */
+    @SuppressLint("GestureBackNavigation") // newer versions use followBack
+    @Override
+    public void onBackPressed() {
+        if (page.canGoBack()) page.goBack();
+        else super.onBackPressed();
+    }
+
+    /** Since Android 13, an app says in advance whether it wants to use the Back button. */
+    private void followBack() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return;
+        if (page.canGoBack() == (backToForm != null)) return;
+        if (backToForm == null) {
+            backToForm = page::goBack;
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    OnBackInvokedDispatcher.PRIORITY_DEFAULT, backToForm);
+        } else {
+            getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backToForm);
+            backToForm = null;
+        }
     }
 
     /** The web view describes itself as, for example, "... Chrome/133.0.6943.137 Mobile ...". */
@@ -112,6 +139,12 @@ public final class MainActivity extends Activity {
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
             return true; // the app is a single page and never needs to go anywhere else
+        }
+
+        /** The page moved between the form and the chart, see src/phone/screens.js. */
+        @Override
+        public void doUpdateVisitedHistory(WebView view, String url, boolean isReload) {
+            followBack();
         }
     }
 

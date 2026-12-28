@@ -11,6 +11,7 @@ import { angle, languages } from './text.js';
 
 // On a computer, preload.cjs has already added these functions to the page.
 const api = window.api ?? (await import('../phone/api.js')).api;
+const screens = window.api ? null : await import('../phone/screens.js');
 
 const $ = (id) => document.getElementById(id);
 const form = $('birth');
@@ -64,19 +65,12 @@ function summary({ birth, chart }) {
 
   return el('header', 'summary',
     el('div', 'title',
-      el('div', '', el('h2', '', birth.name || text.untitled), el('p', 'when', `${date}, ${time}`, el('br'), place)),
+      el('div', '', el('h2', '', birth.name || text.untitled), el('p', 'when', el('span', '', `${date}, ${time}`), el('br'), el('span', '', place))),
       el('div', 'actions', save, status)),
     ...(chart.repeatedTime ? [el('p', 'notice', text.repeatedTime)] : []),
     el('dl', 'facts', ...highlights(chart, text).map(({ label, value, detail }) => (
       el('div', '', el('dt', '', label), el('dd', '', value, el('small', '', detail)))
     ))));
-}
-
-/** Only shown on phones, where the result is several screens long. */
-function sectionButtons() {
-  const headings = ['figcaption', '.predictions h3', '.planets h3', '.dashas h3'];
-  return el('nav', 'sections', ...text.sections.map((label, i) => (
-    button('', label, () => goTo(result.querySelector(headings[i]))))));
 }
 
 function predictions(chart) {
@@ -118,15 +112,14 @@ function showResult() {
   result.className = '';
   result.replaceChildren(
     summary(shown),
-    sectionButtons(),
     el('div', 'charts', ...bothCharts(chart, text)),
     predictions(chart),
     el('div', 'tables',
       el('section', 'planets', el('h3', '', text.planetPositions), planetTable(chart, text)),
       dashaList(chart)),
     el('p', 'settings', text.settings(angle(chart.ayanamsa))),
-    button('change', text.change, () => goTo($('form-title'))), // only shown on phones
   );
+  screens?.addPhoneButtons(text);
 }
 
 // ------------------------------------------------------- the form and language
@@ -164,7 +157,7 @@ form.addEventListener('submit', async (event) => {
     name: $('name').value.trim(), date: $('date').value, time: $('time').value, place: picker.place,
   };
   if (!await draw(birth)) return;
-  history.replaceState(birth, ''); // see the end of this file
+  screens?.openChart(birth);
   goTo(result.querySelector('h2'));
 });
 
@@ -188,10 +181,11 @@ for (const choice of document.querySelectorAll('[data-language]')) {
 }
 useLanguage(language);
 
-// Android can start the page again at any time, to free memory or to change to dark mode.
-// It brings back the page's history state, so the last birth details are kept there.
-if (history.state) {
-  for (const field of ['name', 'date', 'time']) $(field).value = history.state[field];
-  picker.choose(history.state.place);
-  await draw(history.state);
+// Android can start the page again at any time, for example to free memory. It brings back
+// the history, where screens.js keeps the last birth details.
+const last = history.state?.birth;
+if (last) {
+  for (const field of ['name', 'date', 'time']) $(field).value = last[field];
+  picker.choose(last.place);
+  await draw(last);
 }

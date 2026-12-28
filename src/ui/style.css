@@ -151,7 +151,7 @@ input {
 .title h2 { font-size: 1.65rem; overflow-wrap: anywhere; scroll-margin-top: 28px; }
 .when { color: var(--soft); }
 .actions { text-align: right; flex: none; max-width: 220px; }
-.save, .change { padding: 8px 15px; border: 1px solid var(--field); border-radius: 7px; background: none; font-weight: 500; }
+.save { padding: 8px 15px; border: 1px solid var(--field); border-radius: 7px; background: none; font-weight: 500; }
 .status { margin-top: 5px; color: var(--soft); font-size: 0.9rem; overflow-wrap: anywhere; }
 .notice { margin-top: 14px; padding: 9px 13px; background: var(--tint); border-radius: 7px; }
 
@@ -215,7 +215,6 @@ li.period { padding: 3px 0; color: var(--soft); }
 li.period:has(.now) { color: var(--ink); font-weight: 600; }
 .settings { margin-top: 26px; color: var(--soft); font-size: 0.9rem; }
 
-.sections, .change { display: none; } /* only for phones */
 .planets, .dashas { overflow-x: auto; } /* very large text may not fit a small screen */
 
 @media (hover: hover) {
@@ -234,59 +233,9 @@ li.period:has(.now) { color: var(--ink); font-weight: 600; }
   #result { border: 0; border-top: 1px solid var(--rule); overflow: visible; }
 }
 
-/* ---- phones ---- */
-@media screen and (max-width: 560px) {
-  html { scroll-padding-top: 66px; } /* room for the buttons that stay at the top */
-  .top { padding: 8px 18px; }
-  form { padding: 22px 18px 26px; }
-  #result { padding: 24px 18px 28px; }
-  #result.empty { display: none; }
-  .about { padding: 0 18px 16px; }
-
-  .title { flex-direction: column; gap: 14px; }
-  .title h2 { scroll-margin-top: -42px; } /* the buttons are still further down here */
-  .actions { max-width: none; text-align: center; }
-  .save, .change { display: block; width: 100%; }
-  .change { margin-top: 24px; }
-  .charts { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 22px; }
-
-  /* These buttons stay at the top while the result moves under them. */
-  .sections {
-    position: sticky;
-    z-index: 1;
-    top: 0;
-    display: flex;
-    justify-content: space-between;
-    overflow-x: auto;
-    margin: 0 -18px;
-    padding: 0 10px;
-    background: var(--sheet);
-    border-block: 1px solid var(--rule);
-  }
-  .sections button { flex: none; border: 0; padding: 0 8px; background: none; color: var(--vermilion); font-weight: 500; }
-
-  /* Each planet takes two lines: the nakshatra goes below the sign, and the pada below the position. */
-  .planets table { display: grid; grid-template-columns: auto 1fr auto auto; column-gap: 12px; }
-  .planets :is(thead, tbody, tr) {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: 84px 1fr 56px 50px;
-    grid-template-columns: subgrid; /* unknown before 2023, then the line above is used */
-  }
-  .planets tr { padding: 7px 0; border-top: 1px solid var(--rule); }
-  .planets thead tr { border: 0; }
-  .planets :is(th, td) { padding: 0; border: 0; text-align: left; }
-  .planets tr > :nth-child(1) { grid-row: span 2; }
-  .planets th small { display: block; }
-  .planets tr > :nth-child(3) { white-space: nowrap; }
-  .planets tr > :nth-child(4) { grid-area: 2 / 2; color: var(--soft); }
-  .planets tr > :nth-child(5) { grid-area: 2 / 3; color: var(--soft); }
-  .planets tr > :nth-child(6) { grid-area: 1 / 4; text-align: right; }
-}
-
-/* ---- phones and touch screens: everything that can be tapped is at least 48 px high ---- */
-@media screen and (max-width: 560px), (pointer: coarse) {
-  input, .primary, .save, .change, .languages button, .sections button { min-height: 48px; }
+/* ---- touch screens: everything that can be tapped is at least 48 px high ---- */
+@media (pointer: coarse) {
+  input, .primary, .save, .languages button { min-height: 48px; }
   #place-list li { padding-block: 9px; }
   summary, summary.period { padding-block: 13px; }
 }

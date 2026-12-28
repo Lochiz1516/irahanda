@@ -1,0 +1,218 @@
+/*
+ * The Android app: a night sky, with a gold sun and a silver moon like in the logo.
+ * It comes after style.css, and it is not used for the PDF.
+ */
+
+.phone {
+  color-scheme: dark;
+  --paper: #0b1022; /* also in android/app/src/main/res/values/styles.xml */
+  --sheet: #161e3d;
+  --ink: #f4f1e8;
+  --soft: #aeb6d3;
+  --rule: #2a3459;
+  --field: #6b78a8;
+  --vermilion: #f4bd55; /* gold takes the place of red */
+  --on-vermilion: #221603;
+  --tint: #33304a;
+  --sun: #ffcf6e;
+  --bar: 76px; /* the height of the tabs */
+}
+.phone body { display: block; height: auto; min-height: 100vh; font-size: 1rem; }
+.phone :is(main, .side) { display: block; }
+.phone button { -webkit-tap-highlight-color: transparent; }
+
+/* One screen at a time, and one tab at a time. */
+.phone[data-screen="chart"] :is(.top, .side), .phone[data-screen="form"] #result,
+.phone #result:not([data-tab="0"]) :is(.notice, .facts, .charts, .settings),
+.phone #result:not([data-tab="1"]) .predictions,
+.phone #result:not([data-tab="2"]) .planets,
+.phone #result:not([data-tab="3"]) .dashas { display: none; }
+
+/* ---- the form ---- */
+.phone .top {
+  /* The picture takes the space beside the words. Under 90px it would be too small, so it goes. */
+  --space: calc(100vw - 10.4rem);
+  --picture: min(186px, var(--space), max(0px, (var(--space) - 90px) * 999));
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  min-height: 186px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 8px 18px 8px max(18px, var(--picture) + 4px);
+  border: 0;
+}
+.phone .top::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - var(--picture) / 2);
+  left: 0;
+  width: var(--picture);
+  height: var(--picture);
+  background: url(sun-and-moon.jpg) center / contain no-repeat;
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent);
+  mask-image: radial-gradient(closest-side, #000 72%, transparent);
+}
+.phone .brand { font-size: 2.05rem; line-height: 1.15; }
+.phone .brand img { display: none; }
+.phone .languages { border-radius: 24px; }
+.phone .languages button { min-height: 48px; padding: 0 14px; }
+.phone .languages button[aria-pressed="true"] { background: var(--vermilion); color: var(--on-vermilion); font-weight: 600; }
+
+.phone form {
+  grid-template-columns: repeat(auto-fit, minmax(min(9.2rem, 100%), 1fr));
+  gap: 18px 14px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 10px 18px 22px;
+}
+.phone form > :not(.half) { grid-column: 1 / -1; }
+.phone form h1 { font-size: 1.3rem; }
+.phone label { color: var(--soft); }
+.phone input {
+  min-width: 0;
+  min-height: 52px;
+  border-color: var(--field);
+  border-radius: 12px;
+  color: var(--ink);
+  font-size: 1.06rem;
+}
+.phone #place-list { max-height: 260px; border-radius: 12px; box-shadow: 0 12px 30px rgb(0 0 0 / 55%); }
+.phone #place-list li { padding: 9px; border-radius: 8px; }
+.phone .primary { min-height: 56px; border-radius: 28px; font-size: 1.1rem; }
+.phone .about { max-width: 480px; margin: 0 auto; padding: 0 18px 18px; }
+.phone summary { padding-block: 13px; }
+
+/* ---- the chart: the name stays at the top and the tabs at the bottom ---- */
+.phone #result {
+  max-width: 760px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 18px calc(var(--bar) + 22px);
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+.phone .summary { display: contents; } /* so that the name can stay for the whole screen */
+.phone .title {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px;
+  margin: 0 -18px;
+  padding: 8px 14px 10px 4px;
+  background: var(--paper);
+}
+.phone .title > div { min-width: 0; }
+.phone .title h2 { font-size: 1.35rem; }
+.phone .when br { display: none; }
+.phone .when span { display: block; }
+.phone .title :is(h2, .when span) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.phone .when { font-size: 0.9rem; line-height: 1.4; }
+.phone :is(.back, .save, .tabs) svg { width: 24px; height: 24px; fill: none; stroke: currentcolor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.phone .back { display: grid; place-items: center; width: 48px; height: 48px; border: 0; padding: 0; background: none; }
+.phone .save {
+  display: grid;
+  place-items: center;
+  place-content: center;
+  width: 56px;
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--sheet);
+  color: var(--vermilion);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.phone .status:not(:empty) {
+  position: fixed;
+  z-index: 3;
+  right: 14px;
+  bottom: calc(var(--bar) + 12px);
+  left: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  text-align: left;
+}
+
+.phone .tabs {
+  position: fixed;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  height: var(--bar);
+  padding: 0 4px;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+}
+.phone .tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--soft);
+  font-size: min(0.86rem, 17px); /* four names have to fit side by side */
+}
+.phone .tabs svg { box-sizing: content-box; padding: 4px 18px; border-radius: 16px; }
+.phone .tabs [aria-current="page"] { color: var(--ink); font-weight: 600; }
+.phone .tabs [aria-current="page"] svg { background: var(--vermilion); color: var(--on-vermilion); }
+
+.phone h3 { margin: 14px 0 8px; font-size: 1.35rem; }
+.phone .facts { grid-template-columns: repeat(auto-fit, minmax(min(8.2rem, 100%), 1fr)); gap: 0 18px; margin: 8px 0 0; }
+.phone .facts dd { font-size: 1.35rem; }
+.phone .charts { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 18px; margin-top: 10px; }
+.phone figure { padding: 16px; border-radius: 18px; background: var(--sheet); }
+.phone figcaption { font-size: 1.2rem; }
+.phone .settings { margin-top: 20px; }
+
+.phone .predictions, .phone .tables { display: block; margin: 0; }
+.phone .prediction-list { grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
+.phone .prediction { padding: 16px 0 20px; }
+.phone .prediction h4 { margin-bottom: 5px; color: var(--vermilion); font-size: 1.12rem; }
+
+@media (max-width: 560px) {
+  /* Each planet takes two lines: the nakshatra goes below the sign, and the pada below the position. */
+  .phone .planets table { display: grid; grid-template-columns: auto 1fr auto auto; column-gap: 12px; }
+  .phone .planets :is(thead, tbody, tr) {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 84px 1fr 56px 50px;
+    grid-template-columns: subgrid; /* unknown before 2023, then the line above is used */
+  }
+  .phone .planets tr { padding: 9px 0; border-top: 1px solid var(--rule); }
+  .phone .planets thead tr { border: 0; }
+  .phone .planets :is(th, td) { padding: 0; border: 0; text-align: left; }
+  .phone .planets tr > :nth-child(1) { grid-row: span 2; }
+  .phone .planets th small { display: block; }
+  .phone .planets tr > :nth-child(3) { white-space: nowrap; }
+  .phone .planets tr > :nth-child(4) { grid-area: 2 / 2; color: var(--soft); }
+  .phone .planets tr > :nth-child(5) { grid-area: 2 / 3; color: var(--soft); }
+  .phone .planets tr > :nth-child(6) { grid-area: 1 / 4; text-align: right; }
+}
+
+/* A phone on its side has little height, so the tabs go to the left edge. */
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 520px) {
+  .phone { --bar: 0px; }
+  .phone[data-screen="chart"] body { padding-left: 92px; }
+  .phone .tabs { top: 0; right: auto; width: 92px; height: auto; grid-template-columns: 1fr; padding: 4px 0; border-top: 0; border-right: 1px solid var(--rule); }
+  .phone .title { padding-block: 4px; }
+  .phone .when span:last-child { display: none; }
+  .phone .facts dd { font-size: 1.2rem; }
+  .phone .charts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

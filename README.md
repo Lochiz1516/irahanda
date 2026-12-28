@@ -22,7 +22,7 @@ Birth details never leave your computer or phone. The [privacy policy](PRIVACY.m
 
 ![The same chart in Sinhala, with dark colours](docs/irahanda-sinhala.png)
 
-![The app at the size of a phone: a chart, the predictions in Sinhala and the dasha periods](docs/phone.png)
+![The Android version: the birth details, a chart and the predictions in Sinhala](docs/phone.png)
 
 ![The first page of the PDF report, in English and in Sinhala](docs/report.png)
 
@@ -90,6 +90,7 @@ The app uses [Electron](https://www.electronjs.org), so the window is a web page
 | `src/main.js` | Opens the window and does the work it asks for |
 | `src/preload.cjs` | The only link between the two: three functions |
 | `src/phone/api.js` | The same three functions for Android, where the page does the work itself |
+| `src/phone/screens.js`, `phone.css` | The separate screens, the tabs and the night sky look of the Android version |
 | `src/ui/` | The window and the PDF report, in both languages |
 | `src/ui/predictions-en.js`, `predictions-si.js` | The words of the predictions, in English and in Sinhala |
 | `data/places.json` | The places, made by `scripts/build-places.js` |
@@ -97,7 +98,7 @@ The app uses [Electron](https://www.electronjs.org), so the window is a web page
 
 The window cannot read files or use Node.js. It can only call those three functions.
 
-Electron does not run on phones, so the Android app shows the same page in Android's own web view. `scripts/copy-to-android.js` copies the page, the calculations and the places into it. The app asks for no permissions, not even for the internet.
+Electron does not run on phones, so the Android app shows the same page in Android's own web view, with a look and tabs of its own. `scripts/copy-to-android.js` copies the page, the calculations and the places into it. The app asks for no permissions, not even for the internet.
 
 ## Develop
 

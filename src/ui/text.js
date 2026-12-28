@@ -21,7 +21,7 @@ const en = {
   saved: 'Saved',
   saveFailed: 'The PDF could not be saved. Try another folder.',
   untitled: 'Birth chart',
-  sections: ['Charts', 'Predictions', 'Planets', 'Dashas'],
+  tabs: ['Charts', 'Predictions', 'Planets', 'Dashas'],
   change: 'Change the birth details',
 
   about: 'About and privacy',
@@ -118,7 +118,7 @@ const si = {
   saved: 'සුරැකිණි',
   saveFailed: 'PDF ගොනුව සුරැකිය නොහැකි විය. වෙනත් ෆෝල්ඩරයක් උත්සාහ කරන්න.',
   untitled: 'ජන්ම කේන්දරය',
-  sections: ['කේන්දර', 'පලාපල', 'ග්‍රහයෝ', 'දශා'],
+  tabs: ['කේන්දර', 'පලාපල', 'ග්‍රහයෝ', 'දශා'],
   change: 'උපන් විස්තර වෙනස් කරන්න',
 
   about: 'යෙදුම සහ පෞද්ගලිකත්වය',
