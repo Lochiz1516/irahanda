@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { searchPlaces } from '../../src/core/places.js';
+import { createPlaceSearch } from '../../src/core/places.js';
 
+const file = new URL('../../data/places.json', import.meta.url);
+const searchPlaces = createPlaceSearch(JSON.parse(readFileSync(file, 'utf8')));
 const first = (text) => searchPlaces(text)[0];
 
 test('a place can be found in English or Sinhala', () => {

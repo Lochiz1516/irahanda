@@ -4,7 +4,7 @@
 
 <h1 align="center">Irahanda</h1>
 
-Irahanda (ඉරහඳ, “Sun and Moon” in Sinhala) draws Vedic birth charts in the Sri Lankan style and reads 15 traditional predictions from them. It runs on Mac and Windows, in English and Sinhala, and needs no internet connection.
+Irahanda (ඉරහඳ, “Sun and Moon” in Sinhala) draws Vedic birth charts in the Sri Lankan style and reads 15 traditional predictions from them. It runs on Mac and Windows, in English and Sinhala, and needs no internet connection. There is also an Android version, which has not been released yet.
 
 ![A rashi chart and a navamsa chart in the app](docs/irahanda.png)
 
@@ -18,9 +18,11 @@ Irahanda (ඉරහඳ, “Sun and Moon” in Sinhala) draws Vedic birth charts 
 - Uses the clock time of that place and year. From October 1996 to April 2006, for example, Sri Lanka was 6 hours ahead of UTC, not 5½ as it is today. Ignoring this would move the lagna by about 7 degrees.
 - Saves a five-page PDF report in English or Sinhala, with the predictions, short explanations and a timeline of the dasha periods.
 
-Birth details never leave your computer.
+Birth details never leave your computer or phone. The [privacy policy](PRIVACY.md) explains this in more detail.
 
 ![The same chart in Sinhala, with dark colours](docs/irahanda-sinhala.png)
+
+![The app at the size of a phone: a chart, the predictions in Sinhala and the dasha periods](docs/phone.png)
 
 ![The first page of the PDF report, in English and in Sinhala](docs/report.png)
 
@@ -87,11 +89,15 @@ The app uses [Electron](https://www.electronjs.org), so the window is a web page
 | `src/core/places.js` | Searches the list of places |
 | `src/main.js` | Opens the window and does the work it asks for |
 | `src/preload.cjs` | The only link between the two: three functions |
+| `src/phone/api.js` | The same three functions for Android, where the page does the work itself |
 | `src/ui/` | The window and the PDF report, in both languages |
 | `src/ui/predictions-en.js`, `predictions-si.js` | The words of the predictions, in English and in Sinhala |
 | `data/places.json` | The places, made by `scripts/build-places.js` |
+| `android/` | The Android app that shows the page: one Java file for the screen, one for printing |
 
 The window cannot read files or use Node.js. It can only call those three functions.
+
+Electron does not run on phones, so the Android app shows the same page in Android's own web view. `scripts/copy-to-android.js` copies the page, the calculations and the places into it. The app asks for no permissions, not even for the internet.
 
 ## Develop
 
@@ -106,7 +112,15 @@ npm run lint       # look for mistakes in the code
 npm run build      # make the installers, in dist/
 ```
 
-After every push, GitHub builds the app on a Mac and on Windows and runs all of these checks. Pushing a tag such as `v1.0.0` also publishes the installers.
+The tests also open the page at the size of a phone. To build the Android app itself, you need Java 17, Gradle 9.6 or newer and the Android SDK:
+
+```bash
+npm run android:files   # copy the page into the Android app
+cd android
+gradle bundleRelease    # make the file for Google Play, in app/build/outputs/bundle/
+```
+
+After every push, GitHub builds the app on a Mac and on Windows and runs all of these checks. It also builds the Android app, but does not open it. Pushing a tag such as `v1.0.0` publishes the installers for Mac and Windows.
 
 ## Credits
 

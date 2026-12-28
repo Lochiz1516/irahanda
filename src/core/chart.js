@@ -86,3 +86,13 @@ export function createChart(birth) {
     predictions: predict(rising, planets),
   };
 }
+
+/** What the window needs: a chart, or the code of a problem with the birth details. */
+export function chartOrProblem(birth) {
+  try {
+    return { chart: createChart(birth) };
+  } catch (error) {
+    if (error instanceof BirthError) return { problem: error.code };
+    throw error;
+  }
+}

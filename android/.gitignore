@@ -1,0 +1,11 @@
+# Made by the build
+.gradle/
+.idea/
+build/
+local.properties
+/app/src/main/assets/
+
+# The key that signs the app must never be public
+*.jks
+*.keystore
+*.p12

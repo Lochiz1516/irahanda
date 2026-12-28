@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Irahanda</title>
 <link rel="stylesheet" href="style.css">
@@ -22,21 +22,32 @@
 </header>
 
 <main>
-  <form id="birth" novalidate autocomplete="off">
-    <h1 data-text="birthDetails"></h1>
-    <label><span data-text="name"></span><input id="name" maxlength="80"></label>
-    <label><span data-text="date"></span><input id="date" type="date" min="1800-01-01" max="2100-12-31"></label>
-    <label><span data-text="time"></span><input id="time" type="time"></label>
-    <div class="place">
-      <label for="place" data-text="place"></label>
-      <input id="place" role="combobox" aria-expanded="false" aria-autocomplete="list"
-        aria-controls="place-list" aria-describedby="place-hint">
-      <ul id="place-list" role="listbox" hidden></ul>
-      <p id="place-hint" class="hint" data-text="placeHint"></p>
-    </div>
-    <p id="problem" class="problem" role="alert"></p>
-    <button class="primary" data-text="draw"></button>
-  </form>
+  <div class="side">
+    <form id="birth" novalidate autocomplete="off">
+      <h1 id="form-title" data-text="birthDetails"></h1>
+      <label><span data-text="name"></span><input id="name" maxlength="80" autocapitalize="words" spellcheck="false"></label>
+      <label><span data-text="date"></span><input id="date" type="date" min="1800-01-01" max="2100-12-31"></label>
+      <label><span data-text="time"></span><input id="time" type="time"></label>
+      <div class="place">
+        <label for="place" data-text="place"></label>
+        <div class="picker">
+          <input id="place" role="combobox" aria-expanded="false" aria-autocomplete="list"
+            aria-controls="place-list" aria-describedby="place-hint" spellcheck="false">
+          <ul id="place-list" role="listbox" hidden></ul>
+        </div>
+        <p id="place-hint" class="hint" data-text="placeHint"></p>
+      </div>
+      <p id="problem" class="problem" role="alert"></p>
+      <button class="primary" data-text="draw"></button>
+    </form>
+
+    <details class="about">
+      <summary data-text="about"></summary>
+      <p data-text="madeBy"></p>
+      <p data-text="privacy"></p>
+      <p data-text="sources"></p>
+    </details>
+  </div>
 
   <section id="result"></section>
 </main>

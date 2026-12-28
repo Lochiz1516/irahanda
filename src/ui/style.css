@@ -30,6 +30,9 @@
   --tint: #fbeae4;
   --sun: #e09b1a;
 }
+@media screen {
+  :root { font-size: calc(16px * var(--text-size, 1)); } /* set in phone/api.js */
+}
 @media screen and (prefers-color-scheme: dark) {
   :root {
     --paper: #0e1a1d;
@@ -55,7 +58,7 @@ body {
   grid-template-rows: auto minmax(0, 1fr);
   background: var(--paper);
   color: var(--ink);
-  font: 400 15px/1.5 Yaldevi, system-ui, sans-serif;
+  font: 400 0.9375rem/1.5 Yaldevi, system-ui, sans-serif;
 }
 h1, h2, h3, p, dl, dd, ol, ul, figure { margin: 0; padding: 0; }
 h1, h2, h3 { font-weight: 600; line-height: 1.3; }
@@ -64,13 +67,15 @@ small { font-size: 0.86rem; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--vermilion); outline-offset: 2px; }
-h2:focus { outline: none; }
+h1:focus, h2:focus, h3:focus, figcaption:focus { outline: none; } /* only the code focuses these */
 
 /* ---- top bar ---- */
 .top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 6px 16px;
   padding: 12px 28px;
   border-bottom: 1px solid var(--rule);
 }
@@ -83,7 +88,8 @@ h2:focus { outline: none; }
 
 /* ---- form ---- */
 main { display: grid; grid-template-columns: 332px minmax(0, 1fr); min-height: 0; }
-form { padding: 28px; display: grid; gap: 18px; align-content: start; overflow-y: auto; }
+.side { display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
+form { display: grid; gap: 18px; padding: 28px; }
 form h1 { font-size: 1.2rem; }
 label { display: grid; gap: 5px; font-weight: 500; }
 input {
@@ -96,12 +102,13 @@ input {
   font-weight: 400;
   text-overflow: ellipsis;
 }
-.place { position: relative; display: grid; gap: 5px; }
+.place { display: grid; gap: 5px; }
+.picker { position: relative; }
 .hint { color: var(--soft); font-size: 0.9rem; }
 #place-list {
   position: absolute;
   z-index: 1;
-  top: 72px;
+  top: calc(100% + 3px);
   left: 0;
   right: 0;
   max-height: 320px;
@@ -127,7 +134,9 @@ input {
   color: var(--on-vermilion);
   font-weight: 600;
 }
-.primary:hover { filter: brightness(1.08); }
+.about { padding: 10px 28px 16px; color: var(--soft); font-size: 0.9rem; }
+.about p { margin-top: 8px; }
+.about summary { list-style: none; }
 
 /* ---- result ---- */
 #result {
@@ -139,15 +148,14 @@ input {
 #result.empty { display: grid; place-content: center; justify-items: center; gap: 22px; color: var(--soft); }
 #result.empty .chart { width: min(320px, 50vh); opacity: 0.55; }
 .title { display: flex; justify-content: space-between; gap: 24px; }
-.title h2 { font-size: 1.65rem; overflow-wrap: anywhere; }
+.title h2 { font-size: 1.65rem; overflow-wrap: anywhere; scroll-margin-top: 28px; }
 .when { color: var(--soft); }
 .actions { text-align: right; flex: none; max-width: 220px; }
-.save { padding: 8px 15px; border: 1px solid var(--field); border-radius: 7px; background: none; font-weight: 500; }
-.save:hover { background: var(--paper); }
+.save, .change { padding: 8px 15px; border: 1px solid var(--field); border-radius: 7px; background: none; font-weight: 500; }
 .status { margin-top: 5px; color: var(--soft); font-size: 0.9rem; overflow-wrap: anywhere; }
 .notice { margin-top: 14px; padding: 9px 13px; background: var(--tint); border-radius: 7px; }
 
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 22px; margin-top: 22px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17ch, 100%), 1fr)); gap: 0 22px; margin-top: 22px; }
 .facts div { border-top: 1px solid var(--rule); padding: 10px 0 14px; }
 .facts dt { color: var(--soft); font-size: 0.9rem; }
 .facts dd { font-size: 1.22rem; font-weight: 600; line-height: 1.35; }
@@ -187,7 +195,7 @@ th:last-child, td:last-child { padding-right: 0; }
 
 .period {
   display: grid;
-  grid-template-columns: 11px minmax(0, 1fr) 82px 82px;
+  grid-template-columns: 11px minmax(6.6ch, 1fr) 9.7ch 9.7ch; /* the longest name and dates */
   gap: 8px;
   align-items: baseline;
   padding: 6px 0;
@@ -196,15 +204,24 @@ th:last-child, td:last-child { padding-right: 0; }
 .period::before { content: ""; }
 .period span:nth-of-type(n + 2) { text-align: right; }
 .period.heading { color: var(--soft); font-size: 0.9rem; }
-details { border-top: 1px solid var(--rule); }
+.dashas details { border-top: 1px solid var(--rule); }
 summary { cursor: pointer; font-weight: 500; }
-summary.period::before { content: "›"; color: var(--soft); transition: transform 0.15s; }
-[open] > summary.period::before { transform: rotate(90deg); }
-details ol { padding-bottom: 7px; }
+summary::before, summary.period::before { content: "›"; color: var(--soft); transition: transform 0.15s; }
+.about summary::before { display: inline-block; width: 11px; margin-right: 8px; }
+[open] > summary::before { transform: rotate(90deg); }
+.dashas ol { padding-bottom: 7px; }
 li.period { padding: 3px 0; color: var(--soft); }
 .now { color: var(--vermilion); font-weight: 600; }
 li.period:has(.now) { color: var(--ink); font-weight: 600; }
 .settings { margin-top: 26px; color: var(--soft); font-size: 0.9rem; }
+
+.sections, .change { display: none; } /* only for phones */
+.planets, .dashas { overflow-x: auto; } /* very large text may not fit a small screen */
+
+@media (hover: hover) {
+  .primary:hover { filter: brightness(1.08); }
+  .save:hover { background: var(--paper); }
+}
 
 /* ---- small windows ---- */
 @media screen and (max-width: 1080px) {
@@ -213,9 +230,67 @@ li.period:has(.now) { color: var(--ink); font-weight: 600; }
 @media screen and (max-width: 860px) {
   body { height: auto; }
   main { grid-template-columns: minmax(0, 1fr); }
-  form { overflow: visible; }
+  .side { overflow: visible; }
   #result { border: 0; border-top: 1px solid var(--rule); overflow: visible; }
 }
+
+/* ---- phones ---- */
+@media screen and (max-width: 560px) {
+  .top { padding: 8px 18px; }
+  form { padding: 22px 18px 26px; }
+  #result { padding: 24px 18px 28px; }
+  #result.empty { display: none; }
+  .about { padding: 0 18px 16px; }
+
+  .title { flex-direction: column; gap: 14px; }
+  .title h2 { scroll-margin-top: 24px; }
+  .actions { max-width: none; text-align: center; }
+  .save, .change { display: block; width: 100%; }
+  .change { margin-top: 24px; }
+  .charts { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 22px; }
+
+  /* These buttons stay at the top while the result moves under them. */
+  .sections {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    overflow-x: auto;
+    margin: 0 -18px;
+    padding: 0 10px;
+    background: var(--sheet);
+    border-block: 1px solid var(--rule);
+  }
+  .sections button { flex: none; border: 0; padding: 0 8px; background: none; color: var(--vermilion); font-weight: 500; }
+  #result :is(figcaption, h3) { scroll-margin-top: 66px; }
+
+  /* Each planet takes two lines: the nakshatra goes below the sign, and the pada below the position. */
+  .planets table { display: grid; grid-template-columns: auto 1fr auto auto; column-gap: 12px; }
+  .planets :is(thead, tbody, tr) {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 84px 1fr 56px 50px;
+    grid-template-columns: subgrid; /* unknown before 2023, then the line above is used */
+  }
+  .planets tr { padding: 7px 0; border-top: 1px solid var(--rule); }
+  .planets thead tr { border: 0; }
+  .planets :is(th, td) { padding: 0; border: 0; text-align: left; }
+  .planets tr > :nth-child(1) { grid-row: span 2; }
+  .planets th small { display: block; }
+  .planets tr > :nth-child(3) { white-space: nowrap; }
+  .planets tr > :nth-child(4) { grid-area: 2 / 2; color: var(--soft); }
+  .planets tr > :nth-child(5) { grid-area: 2 / 3; color: var(--soft); }
+  .planets tr > :nth-child(6) { grid-area: 1 / 4; text-align: right; }
+}
+
+/* ---- touch screens: everything that can be tapped is at least 48 px high ---- */
+@media (pointer: coarse) {
+  input, .primary, .save, .change, .languages button, .sections button { min-height: 48px; }
+  #place-list li { padding-block: 9px; }
+  summary, summary.period { padding-block: 13px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  summary.period::before { transition: none; }
+  summary::before { transition: none; }
 }

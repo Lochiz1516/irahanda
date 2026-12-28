@@ -11,6 +11,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { after, before, beforeEach, test } from 'node:test';
 import { _electron } from 'playwright-core';
+import { drawSample, startAgain, typePlace } from './steps.js';
 
 const project = path.resolve(import.meta.dirname, '../..');
 const program = process.env.IRAHANDA_APP && path.resolve(process.env.IRAHANDA_APP);
@@ -33,40 +34,24 @@ after(async () => {
   await rm(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 });
 
-beforeEach(async () => {
-  await page.evaluate(() => localStorage.clear());
-  await page.reload();
-  await page.waitForSelector('#result svg');
-});
+beforeEach(() => startAgain(page));
 
 const words = (selector) => page.locator(selector).innerText();
 
-async function typePlace(name) {
-  await page.locator('#place').pressSequentially(name);
-  await page.waitForSelector('#place-list li');
-}
-
-async function drawSample() {
-  await page.fill('#date', '1998-04-03');
-  await page.fill('#time', '22:15');
-  await typePlace('Colombo');
-  await page.keyboard.press('Enter');
-  await page.click('.primary');
-  await page.waitForSelector('.charts');
-}
-
 test('draws a chart, using the clock time Sri Lanka had in 1998', async () => {
-  await drawSample();
+  await drawSample(page);
   assert.match(await words('.when'), /3 April 1998, 10:15 pm \(UTC\+6:00\)\s+Colombo/);
   assert.match(await words('.facts'), /Lagna\s+Scorpio[\s\S]+Moon sign\s+Gemini[\s\S]+Ardra\s+Pada 4/);
   assert.equal(await page.locator('.charts svg').count(), 2);
   assert.equal(await page.locator('tbody tr').count(), 10); // the lagna and nine planets
-  assert.equal(await page.locator('details').count(), 9);
+  assert.equal(await page.locator('.dashas details').count(), 9);
+  const arrow = (row) => getComputedStyle(row, '::before').content;
+  assert.equal(await page.locator('.dashas summary').first().evaluate(arrow), '"›"');
   assert.ok(await page.locator('.brand img').evaluate((image) => image.naturalWidth > 0)); // the logo
 });
 
 test('shows 15 predictions, in the language of the app', async () => {
-  await drawSample();
+  await drawSample(page);
   const career = page.locator('.prediction').nth(4);
   assert.equal(await page.locator('.prediction').count(), 15);
   assert.match(await career.innerText(), /^Career\s+Teaching[\s\S]+Here Rahu adds ambition\.\s+The 10th house is Leo/);
@@ -77,12 +62,12 @@ test('shows 15 predictions, in the language of the app', async () => {
 });
 
 test('works in Sinhala and remembers the choice', async () => {
-  await drawSample();
+  await drawSample(page);
   await page.click('[data-language=si]');
   assert.equal(await words('h1'), 'උපන් විස්තර');
   assert.match(await words('.facts'), /වෘශ්චික/);
   await page.reload();
-  assert.equal(await words('h1'), 'උපන් විස්තර');
+  await page.waitForFunction(() => document.querySelector('h1').textContent === 'උපන් විස්තර');
 });
 
 test('says what is missing', async () => {
@@ -96,7 +81,7 @@ test('says what is missing', async () => {
 });
 
 test('a place can be chosen with the mouse', async () => {
-  await typePlace('Galle');
+  await typePlace(page, 'Galle');
   const last = page.locator('#place-list li').last();
   const name = await last.locator('strong').innerText();
   await last.click();
@@ -105,7 +90,7 @@ test('a place can be chosen with the mouse', async () => {
 });
 
 test('a place can be chosen with the keyboard, in either language', async () => {
-  await typePlace('London');
+  await typePlace(page, 'London');
   await page.keyboard.press('ArrowDown');
   const second = await words('#place-list [aria-selected=true] strong');
   await page.keyboard.press('Tab');
@@ -113,13 +98,13 @@ test('a place can be chosen with the keyboard, in either language', async () => 
   assert.equal(await page.locator('#place-list').isVisible(), false);
 
   await page.fill('#place', '');
-  await typePlace('මහනුවර');
+  await typePlace(page, 'මහනුවර');
   await page.keyboard.press('Enter');
   assert.match(await page.inputValue('#place'), /^Kandy, /);
 });
 
 test('saves a five-page report, in the language of the app', async () => {
-  await drawSample();
+  await drawSample(page);
   for (const language of ['en', 'si']) {
     const file = path.join(folder, `report-${language}.pdf`);
     // Answer the "save" dialog without showing it.

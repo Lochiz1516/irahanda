@@ -2,7 +2,7 @@
   "name": "irahanda",
   "productName": "Irahanda",
   "version": "1.0.0",
-  "description": "An offline Vedic birth chart app for Mac and Windows, in English and Sinhala.",
+  "description": "An offline Vedic birth chart app for Mac, Windows and Android, in English and Sinhala.",
   "author": {
     "name": "Rajith Lochana (ShiftKey)",
     "url": "https://github.com/Lochiz1516"
@@ -19,7 +19,8 @@
     "lint": "eslint .",
     "test": "node --test \"test/unit/*.test.js\"",
     "test:app": "node --test \"test/app/*.test.js\"",
-    "build": "electron-builder --publish never"
+    "build": "electron-builder --publish never",
+    "android:files": "node scripts/copy-to-android.js"
   },
   "dependencies": {
     "astronomy-engine": "^2.1.19"

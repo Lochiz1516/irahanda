@@ -1,13 +1,16 @@
 /** The main process: opens the window and does the work the window asks for. */
 
+import { readFileSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BrowserWindow, Menu, app, dialog, ipcMain } from 'electron';
-import { BirthError, createChart } from './core/chart.js';
-import { searchPlaces } from './core/places.js';
+import { chartOrProblem } from './core/chart.js';
+import { createPlaceSearch } from './core/places.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
+const places = JSON.parse(readFileSync(path.join(here, '../data/places.json'), 'utf8'));
+const searchPlaces = createPlaceSearch(places);
 
 function openWindow() {
   const window = new BrowserWindow({
@@ -34,15 +37,7 @@ function openWindow() {
 }
 
 ipcMain.handle('search-places', (_event, text) => searchPlaces(text));
-
-ipcMain.handle('create-chart', (_event, birth) => {
-  try {
-    return { chart: createChart(birth) };
-  } catch (error) {
-    if (error instanceof BirthError) return { problem: error.code };
-    throw error;
-  }
-});
+ipcMain.handle('create-chart', (_event, birth) => chartOrProblem(birth));
 
 ipcMain.handle('save-pdf', async (event, name) => {
   const window = BrowserWindow.fromWebContents(event.sender);

@@ -1,4 +1,4 @@
-/** The window: reads the form, asks the main process for a chart, and shows it. */
+/** The page: reads the form, asks for a chart, and shows it. */
 
 import { drawChart } from './chart-drawing.js';
 import {
@@ -9,14 +9,32 @@ import { predictionList } from './predictions.js';
 import { createReport } from './report.js';
 import { angle, languages } from './text.js';
 
+// On a computer, preload.cjs has already added these functions to the page.
+const api = window.api ?? (await import('../phone/api.js')).api;
+
 const $ = (id) => document.getElementById(id);
 const form = $('birth');
 const result = $('result');
 
-let language = localStorage.getItem('language') === 'si' ? 'si' : 'en';
+const firstLanguage = navigator.language.startsWith('si') ? 'si' : 'en';
+let language = localStorage.getItem('language') ?? firstLanguage;
 let text = languages[language];
 let shown = null; // the birth details and chart on screen, so they can be redrawn
 let problem = null;
+
+/** Show a part of the page, and let screen readers continue from its heading. */
+function goTo(heading) {
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+  heading.scrollIntoView();
+}
+
+function button(className, label, onClick) {
+  const node = el('button', className, label);
+  node.type = 'button';
+  node.addEventListener('click', onClick);
+  return node;
+}
 
 // ---------------------------------------------------------------- the result
 
@@ -28,22 +46,16 @@ async function savePdf(birth, chart) {
   await document.fonts.load('16px Yaldevi', report.textContent);
   await report.querySelector('.logo').decode();
   document.title = birth.name ? `${name} – ${text.untitled}` : name; // PDF readers show this
-  const answer = await window.api.savePdf(name);
+  const answer = await api.savePdf(name);
   document.title = 'Irahanda';
-  report.replaceChildren();
-  return answer;
+  return answer; // the report stays in the page, hidden, because Android prints it a little later
 }
 
 function summary({ birth, chart }) {
   const { date, time, place } = birthDetails({ birth, chart }, text);
-  const heading = el('h2', '', birth.name || text.untitled);
-  heading.tabIndex = -1;
-
-  const save = el('button', 'save', text.savePdf);
-  save.type = 'button';
   const status = el('p', 'status');
   status.role = 'status';
-  save.addEventListener('click', async () => {
+  const save = button('save', text.savePdf, async () => {
     status.textContent = '';
     const answer = await savePdf(birth, chart);
     if (answer.failed) status.textContent = text.saveFailed;
@@ -52,12 +64,19 @@ function summary({ birth, chart }) {
 
   return el('header', 'summary',
     el('div', 'title',
-      el('div', '', heading, el('p', 'when', `${date}, ${time}`, el('br'), place)),
+      el('div', '', el('h2', '', birth.name || text.untitled), el('p', 'when', `${date}, ${time}`, el('br'), place)),
       el('div', 'actions', save, status)),
     ...(chart.repeatedTime ? [el('p', 'notice', text.repeatedTime)] : []),
     el('dl', 'facts', ...highlights(chart, text).map(({ label, value, detail }) => (
       el('div', '', el('dt', '', label), el('dd', '', value, el('small', '', detail)))
     ))));
+}
+
+/** Only shown on phones, where the result is several screens long. */
+function sectionButtons() {
+  const headings = ['figcaption', '.predictions h3', '.planets h3', '.dashas h3'];
+  return el('nav', 'sections', ...text.sections.map((label, i) => (
+    button('', label, () => goTo(result.querySelector(headings[i]))))));
 }
 
 function predictions(chart) {
@@ -99,12 +118,14 @@ function showResult() {
   result.className = '';
   result.replaceChildren(
     summary(shown),
+    sectionButtons(),
     el('div', 'charts', ...bothCharts(chart, text)),
     predictions(chart),
     el('div', 'tables',
       el('section', 'planets', el('h3', '', text.planetPositions), planetTable(chart, text)),
       dashaList(chart)),
     el('p', 'settings', text.settings(angle(chart.ayanamsa))),
+    button('change', text.change, () => goTo($('form-title'))), // only shown on phones
   );
 }
 
@@ -116,15 +137,14 @@ function showProblem(code) {
 }
 
 const picker = createPlacePicker($('place'), $('place-list'), {
-  search: (words) => window.api.searchPlaces(words),
+  search: (words) => api.searchPlaces(words),
   emptyMessage: () => text.noPlaces,
 });
 
-form.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  const { place } = picker;
-  const birth = { name: $('name').value.trim(), date: $('date').value, time: $('time').value, place };
-  const answer = await window.api.createChart({
+/** @returns true if there is a chart to show, false if there is a problem */
+async function draw(birth) {
+  const { place } = birth;
+  const answer = await api.createChart({
     date: birth.date,
     time: birth.time,
     latitude: place?.latitude,
@@ -132,10 +152,20 @@ form.addEventListener('submit', async (event) => {
     timeZone: place?.timeZone,
   });
   showProblem(answer.problem);
-  if (answer.problem) return;
+  if (answer.problem) return false;
   shown = { birth, chart: answer.chart };
   showResult();
-  result.querySelector('h2').focus(); // so that screen readers continue from the result
+  return true;
+}
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const birth = {
+    name: $('name').value.trim(), date: $('date').value, time: $('time').value, place: picker.place,
+  };
+  if (!await draw(birth)) return;
+  history.replaceState(birth, ''); // see the end of this file
+  goTo(result.querySelector('h2'));
 });
 
 function useLanguage(code) {
@@ -146,14 +176,22 @@ function useLanguage(code) {
   for (const node of document.querySelectorAll('[data-text]')) {
     node.textContent = text[node.dataset.text];
   }
-  for (const button of document.querySelectorAll('[data-language]')) {
-    button.setAttribute('aria-pressed', String(button.dataset.language === code));
+  for (const choice of document.querySelectorAll('[data-language]')) {
+    choice.setAttribute('aria-pressed', String(choice.dataset.language === code));
   }
   showProblem(problem);
   showResult();
 }
 
-for (const button of document.querySelectorAll('[data-language]')) {
-  button.addEventListener('click', () => useLanguage(button.dataset.language));
+for (const choice of document.querySelectorAll('[data-language]')) {
+  choice.addEventListener('click', () => useLanguage(choice.dataset.language));
 }
 useLanguage(language);
+
+// Android can start the page again at any time, to free memory or to change to dark mode.
+// It brings back the page's history state, so the last birth details are kept there.
+if (history.state) {
+  for (const field of ['name', 'date', 'time']) $(field).value = history.state[field];
+  picker.choose(history.state.place);
+  await draw(history.state);
+}

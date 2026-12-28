@@ -45,6 +45,25 @@ jobs:
             dist/*.dmg
             dist/*.exe
 
+  # The app for Google Play. It is not signed here: the key must never be on GitHub.
+  android:
+    name: Android
+    runs-on: ubuntu-latest # has Java, Gradle and the Android tools
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --omit=dev
+      - run: npm run android:files
+      - run: gradle lint bundleRelease
+        working-directory: android
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Android
+          path: android/app/build/outputs/bundle/release/app-release.aab
+
   # Pushing a tag such as v1.0.0 publishes the installers on the Releases page.
   release:
     if: github.ref_type == 'tag'
@@ -57,7 +76,7 @@ jobs:
         with:
           path: installers
           merge-multiple: true
-      - run: gh release create "$GITHUB_REF_NAME" installers/* --title "Irahanda $GITHUB_REF_NAME" --generate-notes
+      - run: gh release create "$GITHUB_REF_NAME" installers/*.dmg installers/*.exe --title "Irahanda $GITHUB_REF_NAME" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

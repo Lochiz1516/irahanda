@@ -47,10 +47,12 @@ export function createPlacePicker(input, list, { search, emptyMessage }) {
         event.preventDefault();
         choose(place);
       });
+      option.addEventListener('click', () => choose(place)); // sent by screen readers
       return option;
     }));
     list.hidden = false;
     input.setAttribute('aria-expanded', 'true');
+    list.scrollIntoView({ block: 'nearest' }); // it may be below the edge of a small screen
     if (matches.length > 0) {
       highlight(0);
     } else {
@@ -93,5 +95,5 @@ export function createPlacePicker(input, list, { search, emptyMessage }) {
     close();
   });
 
-  return { get place() { return chosen; } };
+  return { choose, get place() { return chosen; } };
 }

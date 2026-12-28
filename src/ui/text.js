@@ -21,6 +21,13 @@ const en = {
   saved: 'Saved',
   saveFailed: 'The PDF could not be saved. Try another folder.',
   untitled: 'Birth chart',
+  sections: ['Charts', 'Predictions', 'Planets', 'Dashas'],
+  change: 'Change the birth details',
+
+  about: 'About and privacy',
+  madeBy: 'Irahanda is made by Rajith Lochana (ShiftKey).',
+  privacy: 'Privacy policy: Irahanda works without the internet, and nothing you type is sent anywhere. The birth details are saved only in the PDFs that you make. The app remembers only the language you chose.',
+  sources: 'Places: GeoNames, CC BY 4.0. Planet positions: Astronomy Engine by Don Cross. Font: Yaldevi by The Yaldevi Project Authors.',
 
   lagna: 'Lagna',
   moonSign: 'Moon sign',
@@ -111,6 +118,13 @@ const si = {
   saved: 'සුරැකිණි',
   saveFailed: 'PDF ගොනුව සුරැකිය නොහැකි විය. වෙනත් ෆෝල්ඩරයක් උත්සාහ කරන්න.',
   untitled: 'ජන්ම කේන්දරය',
+  sections: ['කේන්දර', 'පලාපල', 'ග්‍රහයෝ', 'දශා'],
+  change: 'උපන් විස්තර වෙනස් කරන්න',
+
+  about: 'යෙදුම සහ පෞද්ගලිකත්වය',
+  madeBy: 'ඉරහඳ යෙදුම නිර්මාණය කළේ Rajith Lochana (ShiftKey) විසිනි.',
+  privacy: 'පෞද්ගලිකත්ව ප්‍රතිපත්තිය: මෙම යෙදුම අන්තර්ජාලය නොමැතිව ක්‍රියා කරයි. ඔබ ඇතුළත් කරන විස්තර කිසිම තැනකට යවන්නේ නැත. ඒවා සුරැකෙන්නේ ඔබ සාදන PDF ගොනුවල පමණි. යෙදුම මතක තබා ගන්නේ ඔබ තෝරාගත් භාෂාව පමණි.',
+  sources: 'ස්ථාන: GeoNames, CC BY 4.0. ග්‍රහ පිහිටීම්: Astronomy Engine (Don Cross). අකුරු: Yaldevi (The Yaldevi Project Authors).',
 
   lagna: 'ලග්නය',
   moonSign: 'චන්ද්‍ර රාශිය',
