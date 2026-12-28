@@ -4,7 +4,7 @@
 
 <h1 align="center">Irahanda</h1>
 
-Irahanda (ඉරහඳ, “Sun and Moon” in Sinhala) draws Vedic birth charts in the Sri Lankan style. It runs on Mac and Windows, in English and Sinhala, and needs no internet connection.
+Irahanda (ඉරහඳ, “Sun and Moon” in Sinhala) draws Vedic birth charts in the Sri Lankan style and reads 15 traditional predictions from them. It runs on Mac and Windows, in English and Sinhala, and needs no internet connection.
 
 ![A rashi chart and a navamsa chart in the app](docs/irahanda.png)
 
@@ -12,16 +12,19 @@ Irahanda (ඉරහඳ, “Sun and Moon” in Sinhala) draws Vedic birth charts 
 
 - Draws the rashi and navamsa charts.
 - Shows the sign, position, nakshatra, pada and house of each planet.
+- Reads 15 traditional predictions from the chart, such as character, career, marriage and the period running now. Each one says which part of the chart it comes from.
 - Lists the Vimshottari dasha periods and their sub-periods, and marks the current one.
 - Finds about 50,000 birth places, including small Sri Lankan villages. The names are in English, and 135 Sri Lankan towns can also be typed in Sinhala.
 - Uses the clock time of that place and year. From October 1996 to April 2006, for example, Sri Lanka was 6 hours ahead of UTC, not 5½ as it is today. Ignoring this would move the lagna by about 7 degrees.
-- Saves a three-page PDF report in English or Sinhala, with short explanations and a timeline of the dasha periods.
+- Saves a five-page PDF report in English or Sinhala, with the predictions, short explanations and a timeline of the dasha periods.
 
-Birth details never leave your computer. The app shows the chart only and does not write predictions.
+Birth details never leave your computer.
 
 ![The same chart in Sinhala, with dark colours](docs/irahanda-sinhala.png)
 
 ![The first page of the PDF report, in English and in Sinhala](docs/report.png)
+
+![The first eight predictions in the PDF report, in English and in Sinhala](docs/predictions.png)
 
 ## Install
 
@@ -49,6 +52,20 @@ Further back or ahead, the Moon can differ by about 1/50 of a degree.
 
 A smaller set of these comparisons runs with the tests.
 
+## Where the predictions come from
+
+Fixed rules choose the texts, so the same birth always gets the same predictions. No AI is used when the app runs.
+
+Tradition gives each part of life to one house of the chart. The career, for example, belongs to the 10th house. For most topics the app looks at three things:
+
+1. **The ruler of that house.** Each sign has a ruling planet, and the house in which that planet sits chooses the main text.
+2. **The planets in the house.** Each one adds a quality, such as patience for Saturn.
+3. **The planet that stands for the topic**, such as Venus for love. The app mentions it when it is in a sign that makes it strong or weak.
+
+Character is read from the lagna, feelings from the sign of the Moon, and talents from its nakshatra. What each house and planet stands for follows the Brihat Parashara Hora Shastra, a classic Indian book on astrology. The texts are new and were written for this app.
+
+This is a tradition, not science. [Tests have not found](https://en.wikipedia.org/wiki/Astrology_and_science) that astrology can describe a person or predict a life, so the predictions are not facts or advice. They leave out death, illness and divorce on purpose.
+
 ## Limits
 
 - Births from 1800 to 2100, in places up to 66° north or south.
@@ -65,11 +82,13 @@ The app uses [Electron](https://www.electronjs.org), so the window is a web page
 | `src/core/time.js` | Turns the birth time into UTC, using the clock rules of that place and year |
 | `src/core/sky.js` | Finds the planets and the lagna |
 | `src/core/dasha.js` | Works out the dasha periods |
+| `src/core/predictions.js` | Finds what each of the 15 predictions is read from |
 | `src/core/chart.js` | Checks the birth details and puts the chart together |
 | `src/core/places.js` | Searches the list of places |
 | `src/main.js` | Opens the window and does the work it asks for |
 | `src/preload.cjs` | The only link between the two: three functions |
 | `src/ui/` | The window and the PDF report, in both languages |
+| `src/ui/predictions-en.js`, `predictions-si.js` | The words of the predictions, in English and in Sinhala |
 | `data/places.json` | The places, made by `scripts/build-places.js` |
 
 The window cannot read files or use Node.js. It can only call those three functions.

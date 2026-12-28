@@ -5,6 +5,7 @@ import {
   birthDetails, bothCharts, el, highlights, isNow, planetTable, shortDate,
 } from './parts.js';
 import { createPlacePicker } from './place-picker.js';
+import { predictionList } from './predictions.js';
 import { createReport } from './report.js';
 import { angle, languages } from './text.js';
 
@@ -59,6 +60,14 @@ function summary({ birth, chart }) {
     ))));
 }
 
+function predictions(chart) {
+  const { title, note } = text.predictions;
+  return el('section', 'predictions',
+    el('h3', '', title),
+    el('p', 'note', note),
+    el('div', 'prediction-list', ...predictionList(chart, text, 'h4')));
+}
+
 function periodRow(tag, period) {
   const name = el('span', 'ruler', text.planets[period.ruler][0]);
   if (isNow(period)) name.append(' ', el('small', 'now', text.now));
@@ -91,6 +100,7 @@ function showResult() {
   result.replaceChildren(
     summary(shown),
     el('div', 'charts', ...bothCharts(chart, text)),
+    predictions(chart),
     el('div', 'tables',
       el('section', 'planets', el('h3', '', text.planetPositions), planetTable(chart, text)),
       dashaList(chart)),

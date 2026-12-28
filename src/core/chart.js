@@ -2,6 +2,7 @@
 
 import { MakeTime } from 'astronomy-engine';
 import { vimshottari } from './dasha.js';
+import { predict } from './predictions.js';
 import {
   PLANETS, isRetrograde, lahiriAyanamsa, planetLongitude, risingLongitude,
 } from './sky.js';
@@ -82,5 +83,6 @@ export function createChart(birth) {
     rising,
     planets,
     dashas: vimshottari(moon.longitude, moment.utc),
+    predictions: predict(rising, planets),
   };
 }

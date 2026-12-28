@@ -167,6 +167,15 @@ figcaption .help { display: block; color: var(--soft); font-size: 0.9rem; font-w
 .centre-title { font-size: 15px; font-weight: 600; }
 .chart .centre-note { font-size: 11px; fill: var(--soft); }
 
+.predictions { margin-top: 30px; }
+.note, .why { color: var(--soft); font-size: 0.9rem; }
+.prediction-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; margin-top: 12px; }
+.prediction { border-top: 1px solid var(--rule); padding: 12px 0 18px; }
+.prediction p { text-wrap: pretty; } /* no single word on the last line */
+.prediction h4 { margin: 0 0 3px; font-size: 1rem; font-weight: 600; }
+.prediction-list .prediction:last-child:nth-child(odd) { grid-column: 1 / -1; } /* fills the last row */
+.why { margin-top: 5px; }
+
 .tables { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr); gap: 32px 36px; margin-top: 30px; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: 6px 10px 6px 0; border-top: 1px solid var(--rule); font-weight: 400; }
@@ -199,7 +208,7 @@ li.period:has(.now) { color: var(--ink); font-weight: 600; }
 
 /* ---- small windows ---- */
 @media screen and (max-width: 1080px) {
-  .tables { grid-template-columns: minmax(0, 1fr); }
+  .tables, .prediction-list { grid-template-columns: minmax(0, 1fr); }
 }
 @media screen and (max-width: 860px) {
   body { height: auto; }

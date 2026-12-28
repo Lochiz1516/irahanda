@@ -1,5 +1,5 @@
 /**
- * The PDF report: three A4 pages, in the language of the app.
+ * The PDF report: five A4 pages, in the language of the app.
  *
  * The report is part of the page but only visible when printing. See report.css.
  */
@@ -7,6 +7,7 @@
 import {
   birthDetails, bothCharts, el, highlights, isNow, planetTable, shortDate, table,
 } from './parts.js';
+import { predictionList } from './predictions.js';
 import { angle } from './text.js';
 
 const YEAR = 365.25 * 24 * 60 * 60 * 1000;
@@ -62,13 +63,24 @@ function timeline(dashas, text) {
     part.style.width = `${width}mm`;
     return part;
   }));
-  line.ariaHidden = 'true'; // the table on page 2 says the same
+  line.ariaHidden = 'true'; // the table on page 4 says the same
   const today = position(Date.now());
   if (today < 0 || today >= 1) return [line];
   const mark = el('p', 'today', text.today);
   mark.ariaHidden = 'true';
   mark.style.marginLeft = `${today * LINE_WIDTH}mm`;
   return [line, mark];
+}
+
+/** The 15 predictions, on two pages. */
+function predictionPages(chart, text) {
+  const { title, note } = text.predictions;
+  const list = predictionList(chart, text, 'h3');
+  const heading = () => el('h2', '', title);
+  return [
+    [heading(), el('p', 'help', note), ...list.slice(0, 8)],
+    [heading(), ...list.slice(8)],
+  ];
 }
 
 const nowMark = (text) => el('small', 'now', text.now);
@@ -110,7 +122,8 @@ export function createReport(shown, text) {
   const age = (time) => Math.floor((time - chart.utc) / YEAR);
   const ages = (period) => `${age(period.start)}–${age(period.end)}`;
   const pages = [
-    overview(shown, text), planetsAndDates(chart, text, ages), subPeriods(chart, text, ages),
+    overview(shown, text), ...predictionPages(chart, text),
+    planetsAndDates(chart, text, ages), subPeriods(chart, text, ages),
   ];
   const now = new Date();
   const today = text.longDate(now.getFullYear(), now.getMonth() + 1, now.getDate());

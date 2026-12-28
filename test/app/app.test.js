@@ -65,6 +65,17 @@ test('draws a chart, using the clock time Sri Lanka had in 1998', async () => {
   assert.ok(await page.locator('.brand img').evaluate((image) => image.naturalWidth > 0)); // the logo
 });
 
+test('shows 15 predictions, in the language of the app', async () => {
+  await drawSample();
+  const career = page.locator('.prediction').nth(4);
+  assert.equal(await page.locator('.prediction').count(), 15);
+  assert.match(await career.innerText(), /^Career\s+Teaching[\s\S]+Here Rahu adds ambition\.\s+The 10th house is Leo/);
+  assert.match(await words('.predictions .note'), /not proven facts or advice/);
+  await page.click('[data-language=si]');
+  assert.equal(await page.locator('.prediction').count(), 15);
+  assert.match(await career.innerText(), /^රැකියාව\s+ඉගැන්වීම/);
+});
+
 test('works in Sinhala and remembers the choice', async () => {
   await drawSample();
   await page.click('[data-language=si]');
@@ -107,7 +118,7 @@ test('a place can be chosen with the keyboard, in either language', async () => 
   assert.match(await page.inputValue('#place'), /^Kandy, /);
 });
 
-test('saves a three-page report, in the language of the app', async () => {
+test('saves a five-page report, in the language of the app', async () => {
   await drawSample();
   for (const language of ['en', 'si']) {
     const file = path.join(folder, `report-${language}.pdf`);
@@ -122,7 +133,7 @@ test('saves a three-page report, in the language of the app', async () => {
     ), path.basename(file));
     const pdf = (await readFile(file)).toString('latin1');
     assert.ok(pdf.startsWith('%PDF'));
-    assert.equal(pdf.match(/\/Type\s*\/Page\b/g).length, 3);
+    assert.equal(pdf.match(/\/Type\s*\/Page\b/g).length, 5);
     assert.ok(pdf.includes(`/Lang (${language})`));
     assert.ok(pdf.includes('/DCTDecode')); // the logo, the only photo-like picture
   }
@@ -161,6 +172,39 @@ test('the report fits its pages, whatever is in it', async () => {
             }
           });
         }
+      }
+    }
+    report.replaceChildren();
+    return found;
+  });
+  await page.emulateMedia({ media: null });
+  assert.deepEqual(problems, []);
+});
+
+test('the predictions fit their two pages, for many different births', async () => {
+  await page.emulateMedia({ media: 'print' });
+  const problems = await page.evaluate(async () => {
+    const { createReport } = await import('./report.js');
+    const { languages } = await import('./text.js');
+    const place = { name: '', region: '', latitude: 6.9355, longitude: 79.8487, timeZone: 'Asia/Colombo' };
+    // That day eight planets were in one sign, which gives the longest sentences.
+    const births = Array.from({ length: 12 }, (_, i) => ['1962-02-05', `${String(i * 2).padStart(2, '0')}:00`]);
+    for (let i = 0; i < 150; i += 1) {
+      const birth = new Date(Date.UTC(1935, 0, 1) + i * 223.37 * 24 * 60 * 60 * 1000).toISOString();
+      births.push([birth.slice(0, 10), birth.slice(11, 16)]);
+    }
+
+    const found = [];
+    const report = document.querySelector('#report');
+    for (const [date, time] of births) {
+      const { chart } = await window.api.createChart({ date, time, ...place });
+      for (const [code, text] of Object.entries(languages)) {
+        const pages = createReport({ birth: { name: '', date, time, place }, chart }, text).slice(1, 3);
+        report.replaceChildren(...pages);
+        await document.fonts.load('16px Yaldevi', report.textContent);
+        pages.forEach((part, i) => {
+          if (part.scrollHeight > part.clientHeight) found.push(`${date} ${time} ${code} page ${i + 2}`);
+        });
       }
     }
     report.replaceChildren();

@@ -1,4 +1,10 @@
-/** Every word the app shows, in both languages, and how each language writes dates. */
+/**
+ * Every word the app shows, in both languages, and how each language writes dates.
+ * The predictions have their own files because they are long.
+ */
+
+import predictionsEn from './predictions-en.js';
+import predictionsSi from './predictions-si.js';
 
 const en = {
   appName: 'Irahanda',
@@ -86,6 +92,8 @@ const en = {
   longDate: (year, month, day) => `${day} ${en.months[month - 1]} ${year}`,
   shortDate: (year, month, day) => `${day} ${en.months[month - 1].slice(0, 3)} ${year}`,
   clock: (hour, minute) => `${hour % 12 || 12}:${minute} ${hour < 12 ? 'am' : 'pm'}`,
+
+  predictions: predictionsEn,
 };
 
 const si = {
@@ -173,6 +181,8 @@ const si = {
   longDate: (year, month, day) => `${year} ${si.months[month - 1]} ${day}`,
   shortDate: (year, month, day) => [year, month, day].map((n) => String(n).padStart(2, '0')).join('-'),
   clock: (hour, minute) => `${hour < 12 ? 'පෙ.ව.' : 'ප.ව.'} ${hour % 12 || 12}:${minute}`,
+
+  predictions: predictionsSi,
 };
 
 export const languages = { en, si };

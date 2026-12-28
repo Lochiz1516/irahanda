@@ -13,10 +13,12 @@ export function el(tag, className, ...children) {
 
 export const isNow = (period) => period.start <= Date.now() && Date.now() < period.end;
 
-export function shortDate(milliseconds, text) {
+function dateParts(milliseconds) {
   const date = new Date(milliseconds);
-  return text.shortDate(date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate());
+  return [date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate()];
 }
+export const shortDate = (milliseconds, text) => text.shortDate(...dateParts(milliseconds));
+export const longDate = (milliseconds, text) => text.longDate(...dateParts(milliseconds));
 
 export function birthDetails({ birth, chart }, text) {
   const [year, month, day] = birth.date.split('-').map(Number);

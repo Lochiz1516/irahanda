@@ -88,13 +88,30 @@ footer span:last-child { text-align: right; }
   line-height: 1;
 }
 
-/* ---- page 2 ---- */
+/* ---- pages 2 and 3 ---- */
+
+/* The title and the reason are on the left, the reading is on the right. */
+.prediction {
+  display: grid;
+  flex: 1 0 auto; /* the predictions share the free space on the page */
+  grid-template-columns: 54mm 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 1mm 8mm;
+  padding: 3mm 0 2mm;
+  border-top: 0.25mm solid var(--rule);
+}
+h2 + .prediction, .help + .prediction { margin-top: 4mm; }
+.prediction h3 { margin: 0; font-size: 13pt; }
+.prediction p { grid-area: 1 / 2 / 3; font-size: 12pt; line-height: 1.45; }
+.prediction .why { grid-area: 2 / 1; margin: 0; font-size: 9pt; line-height: 1.35; }
+
+/* ---- page 4 ---- */
 .page table { margin-top: 2mm; }
 .page th, .page td { padding: 1.5mm 3mm 1.5mm 0; }
 .page tr > :last-child { padding-right: 0; }
 .page table + .help { margin-top: 2mm; }
 
-/* ---- page 3 ---- */
+/* ---- page 5 ---- */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm 7mm; margin-top: 5mm; }
 .cards section { border-top: 0.5mm solid var(--field); padding: 2mm 2mm 1mm; }
 .cards section.current { border-color: var(--vermilion); background: var(--tint); }
