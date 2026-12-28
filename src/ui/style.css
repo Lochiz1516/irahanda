@@ -184,6 +184,16 @@ figcaption .help { display: block; color: var(--soft); font-size: 0.9rem; font-w
 .prediction-list .prediction:last-child:nth-child(odd) { grid-column: 1 / -1; } /* fills the last row */
 .why { margin-top: 5px; }
 
+.year { margin-top: 30px; }
+.year h4 { margin: 22px 0 9px; font-size: 1rem; font-weight: 600; }
+.year h5 { margin: 0 0 3px; font-size: 1rem; font-weight: 600; }
+.year p { text-wrap: pretty; }
+.readings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
+.readings section { border-top: 1px solid var(--rule); padding: 12px 0 14px; }
+.points li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 2px 16px; border-top: 1px solid var(--rule); padding: 9px 0 11px; }
+.points strong { font-weight: 600; }
+.day { color: var(--vermilion); font-weight: 600; font-variant-numeric: tabular-nums; }
+
 .tables { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr); gap: 32px 36px; margin-top: 30px; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: 6px 10px 6px 0; border-top: 1px solid var(--rule); font-weight: 400; }
@@ -224,7 +234,7 @@ li.period:has(.now) { color: var(--ink); font-weight: 600; }
 
 /* ---- small windows ---- */
 @media screen and (max-width: 1080px) {
-  .tables, .prediction-list { grid-template-columns: minmax(0, 1fr); }
+  .tables, .prediction-list, .readings { grid-template-columns: minmax(0, 1fr); }
 }
 @media screen and (max-width: 860px) {
   body { height: auto; }

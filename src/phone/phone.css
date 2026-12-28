@@ -24,7 +24,7 @@
 /* One screen at a time, and one tab at a time. */
 .phone[data-screen="chart"] :is(.top, .side), .phone[data-screen="form"] #result,
 .phone #result:not([data-tab="0"]) :is(.notice, .facts, .charts, .settings),
-.phone #result:not([data-tab="1"]) .predictions,
+.phone #result:not([data-tab="1"]) :is(.year, .predictions),
 .phone #result:not([data-tab="2"]) .planets,
 .phone #result:not([data-tab="3"]) .dashas { display: none; }
 
@@ -181,7 +181,12 @@
 .phone figcaption { font-size: 1.2rem; }
 .phone .settings { margin-top: 20px; }
 
-.phone .predictions, .phone .tables { display: block; margin: 0; }
+.phone .predictions, .phone .tables, .phone .year { display: block; margin: 0; }
+.phone .year + .predictions { margin-top: 34px; }
+.phone .year h4 { margin: 24px 0 10px; font-size: 1.12rem; }
+.phone .year h5 { margin-bottom: 5px; color: var(--vermilion); font-size: 1.06rem; }
+.phone .readings section { padding: 14px 0 18px; }
+.phone .points li { grid-template-columns: minmax(0, 1fr); padding: 12px 0 14px; }
 .phone .prediction-list { grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
 .phone .prediction { padding: 16px 0 20px; }
 .phone .prediction h4 { margin-bottom: 5px; color: var(--vermilion); font-size: 1.12rem; }

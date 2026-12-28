@@ -61,6 +61,15 @@ test('shows 15 predictions, in the language of the app', async () => {
   assert.match(await career.innerText(), /^රැකියාව\s+ඉගැන්වීම/);
 });
 
+test('shows the next 12 months: themes, turning points, and work, money and family', async () => {
+  await drawSample(page);
+  assert.equal(await page.locator('.year .readings section').count(), 6);
+  const year = await words('.year');
+  assert.match(year, /The next 12 months\s+From \d+ \w+ \d{4} to \d+ \w+ \d{4}[\s\S]+Main themes[\s\S]+Turning points[\s\S]+Work, money and family/);
+  await page.click('[data-language=si]');
+  assert.match(await words('.year'), /^ඉදිරි මාස 12/);
+});
+
 test('works in Sinhala and remembers the choice', async () => {
   await drawSample(page);
   await page.click('[data-language=si]');
@@ -103,7 +112,7 @@ test('a place can be chosen with the keyboard, in either language', async () => 
   assert.match(await page.inputValue('#place'), /^Kandy, /);
 });
 
-test('saves a five-page report, in the language of the app', async () => {
+test('saves a six-page report, in the language of the app', async () => {
   await drawSample(page);
   for (const language of ['en', 'si']) {
     const file = path.join(folder, `report-${language}.pdf`);
@@ -118,7 +127,7 @@ test('saves a five-page report, in the language of the app', async () => {
     ), path.basename(file));
     const pdf = (await readFile(file)).toString('latin1');
     assert.ok(pdf.startsWith('%PDF'));
-    assert.equal(pdf.match(/\/Type\s*\/Page\b/g).length, 5);
+    assert.equal(pdf.match(/\/Type\s*\/Page\b/g).length, 6);
     assert.ok(pdf.includes(`/Lang (${language})`));
     assert.ok(pdf.includes('/DCTDecode')); // the logo, the only photo-like picture
   }
@@ -166,7 +175,7 @@ test('the report fits its pages, whatever is in it', async () => {
   assert.deepEqual(problems, []);
 });
 
-test('the predictions fit their two pages, for many different births', async () => {
+test('the predictions and the year ahead fit their pages, for many different births', async () => {
   await page.emulateMedia({ media: 'print' });
   const problems = await page.evaluate(async () => {
     const { createReport } = await import('./report.js');
@@ -184,7 +193,7 @@ test('the predictions fit their two pages, for many different births', async () 
     for (const [date, time] of births) {
       const { chart } = await window.api.createChart({ date, time, ...place });
       for (const [code, text] of Object.entries(languages)) {
-        const pages = createReport({ birth: { name: '', date, time, place }, chart }, text).slice(1, 3);
+        const pages = createReport({ birth: { name: '', date, time, place }, chart }, text).slice(1, 4);
         report.replaceChildren(...pages);
         await document.fonts.load('16px Yaldevi', report.textContent);
         pages.forEach((part, i) => {

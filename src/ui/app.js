@@ -8,6 +8,7 @@ import { createPlacePicker } from './place-picker.js';
 import { predictionList } from './predictions.js';
 import { createReport } from './report.js';
 import { angle, languages } from './text.js';
+import { yearParts } from './year.js';
 
 // On a computer, preload.cjs has already added these functions to the page.
 const api = window.api ?? (await import('../phone/api.js')).api;
@@ -113,6 +114,7 @@ function showResult() {
   result.replaceChildren(
     summary(shown),
     el('div', 'charts', ...bothCharts(chart, text)),
+    ...(chart.year ? [el('section', 'year', ...yearParts(chart, text, 3))] : []),
     predictions(chart),
     el('div', 'tables',
       el('section', 'planets', el('h3', '', text.planetPositions), planetTable(chart, text)),

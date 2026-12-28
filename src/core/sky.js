@@ -10,7 +10,7 @@
  */
 
 import {
-  Ecliptic, EclipticGeoMoon, GeoVector, SiderealTime, SunPosition, e_tilt,
+  Ecliptic, EclipticGeoMoon, GeoVector, MakeTime, SiderealTime, SunPosition, e_tilt,
 } from 'astronomy-engine';
 
 /** The nine "grahas", in their traditional order. */
@@ -74,6 +74,11 @@ export function planetLongitude(planet, time) {
   if (planet === 'ketu') return wrap(meanNode(time) + 180 - ayanamsa);
   return wrap(longitudeFromEquinox(planet, time) - nutation(time) - ayanamsa);
 }
+
+/** The sign a planet is in at a time in milliseconds: 0 is Aries, 11 is Pisces. */
+export const signAt = (planet, milliseconds) => (
+  Math.floor(planetLongitude(planet, MakeTime(new Date(milliseconds))) / 30)
+);
 
 /** True if the planet appears to move backwards against the stars. */
 export function isRetrograde(planet, time) {

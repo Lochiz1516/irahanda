@@ -1,5 +1,6 @@
 /**
- * The words of the 15 predictions in English. predictions-si.js says the same in Sinhala.
+ * The words of the 15 predictions and the next 12 months in English.
+ * predictions-si.js says the same in Sinhala.
  *
  * Lists of 12 texts follow the signs (Aries to Pisces) for character and mind. For the other
  * topics they follow the house in which the ruler of the topic's house sits (1 to 12).
@@ -7,6 +8,7 @@
  *
  * The texts leave out death, illness, divorce and dates of events on purpose. A birth chart
  * cannot tell these things, and reading them can frighten people.
+ * The dates in "The next 12 months" say when the planets move on, not when something happens.
  */
 
 const ORDINALS = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th'];
@@ -293,6 +295,95 @@ export default {
   subPeriod: (planet, brings, until) => `Until ${until}, ${the(planet)} also brings ${brings}.`,
   firstSubPeriod: (until) => `Its opening part lasts until ${until}.`,
   mainThemes: (themes) => `The main themes now: ${themes.join('; ')}.`,
+
+  /** The next 12 months. The lists of 12 follow the signs counted from the Moon sign. */
+  year: {
+    title: 'The next 12 months',
+    note: (from, to) => `From ${from} to ${to}. These are traditional readings, not proven facts or advice. The dates show when the planets move on, not when something will happen.`,
+    themes: 'Main themes',
+    points: 'Turning points',
+    areas: 'Work, money and family',
+    noPoints: 'No big change this year. The main themes stay the same for all 12 months.',
+
+    planets: { jupiter: 'Growth and help', saturn: 'Patience and work', rahu: 'Ambition and change' },
+    jupiter: [
+      'Hope and confidence grow. It is a good time to learn something new and to look after yourself.',
+      'Money and family get a helping hand. It is a good time to save, and to talk things over at home.',
+      'Help comes when you take the first step. Practise a skill, write, and keep in touch with brothers, sisters and neighbours.',
+      'Home becomes more important. It is a good time to repair something, plan a move or spend more time with your family.',
+      'Learning, creative work and children bring joy. It is a good time for a course or an exam.',
+      'Your daily work grows, and so may your list of tasks. Good habits and a clear plan help you most.',
+      'Partnerships grow. It is a good time to work with others, and to give more time to someone you love.',
+      'Growth happens quietly. Study something in depth, and ask for advice before you share or borrow money.',
+      'Luck, teachers and travel are on your side. It is a good time to study, to make a long journey or to help others.',
+      'Your work gets more attention. New duties may come, so choose the ones that fit your plans.',
+      'Income and friendships grow. It is a good time to ask for support and to follow a big hope.',
+      'Rest, giving and faraway places matter more. Plan your spending, and leave room for quiet time.',
+    ],
+    saturn: [
+      'You may feel that a lot depends on you. Do one thing at a time, sleep well, and do not promise too much.',
+      'Money needs care. Keep simple accounts, buy only what you need, and speak gently at home.',
+      'Hard work pays off. You have the strength to finish what you started.',
+      'Home needs time and patience. Repairs and papers may take longer, so start early.',
+      'Study and plans go slowly, but they go deep. Be patient with children and with yourself.',
+      'You can solve old problems now. A regular day and steady work bring good results.',
+      'Partnerships need patience. Say clearly what you expect, and write down what you agree.',
+      'Changes take time. Avoid quick decisions about money, and finish open paperwork.',
+      'Your beliefs and plans are put to the test. Learn step by step, and prepare long journeys carefully.',
+      'Work asks more of you. Steady effort is noticed, even if the reward comes later.',
+      'Slow and steady work brings income. Old friends are worth more than quick contacts.',
+      'Spending and duties may grow. Keep some money aside, and make time to rest.',
+    ],
+    rahu: (theme) => `New wishes and unusual ideas touch this part of life most: ${theme}. Check the facts twice before you decide something new.`,
+    also: (themes) => `For part of the year, this theme also touches ${themes.join('; ')}.`,
+
+    enters: (planet, sign) => `${The(planet)} moves into ${sign}`,
+    returns: (planet, sign) => `${The(planet)} goes back into ${sign}`,
+    turns: {
+      jupiter: (theme) => `What can grow now: ${theme}.`,
+      saturn: (theme) => `What needs patience now: ${theme}.`,
+      rahu: (theme) => `Where new wishes go now: ${theme}.`,
+    },
+    main: (planet) => `The main period of ${the(planet)} begins`,
+    sub: (planet) => `The sub-period of ${the(planet)} begins`,
+    brings: (what) => `It brings ${what}.`,
+
+    areaNames: { work: 'Work', money: 'Money', family: 'Family' },
+    work: {
+      support: 'Work has good support. It is a year to ask for more responsibility, to apply for something new or to show what you can do.',
+      both: 'There is support at work, but also more to do. What you build step by step can last.',
+      patience: 'Work needs patience. Keep your promises, learn something useful, and do not decide in a hurry.',
+      quiet: 'Work stays steady, without a strong push from outside. How far you get depends mostly on your own plans.',
+    },
+    money: {
+      support: 'Money has good support. It is a good year to save regularly and to prepare something bigger.',
+      both: 'Income can grow, but slowly. Make a simple plan for the year and stay with it.',
+      patience: 'Money needs care. Keep some aside, and think twice before you lend or borrow.',
+      quiet: 'Money stays much the same. Small, regular savings do more than one big step.',
+    },
+    family: {
+      support: 'Family life is warm. It is a good year for a celebration, a move or more time together.',
+      both: 'Family brings joy and also duties. Share the work at home, and talk early when something bothers you.',
+      patience: 'Family needs your time and patience. Listen first, and solve small problems before they grow.',
+      quiet: 'Family life stays calm. A regular meal or a trip together keeps you close.',
+    },
+    /** When the support begins or ends during the year. */
+    best: {
+      until: (date) => `The best time for it lasts until ${date}.`,
+      from: (date) => `The best time for it begins on ${date}.`,
+      between: (from, to) => `The best time for it is from ${from} to ${to}.`,
+    },
+
+    why: {
+      place: (planet, signs, numbers) => (
+        `${The(planet)} is in ${and(signs)}, the ${and(numbers.map(nth))} sign${numbers.length > 1 ? 's' : ''} from the Moon sign.`
+      ),
+      area: (numbers, planets) => (
+        `Read from the ${and(numbers.map(nth))} sign${numbers.length > 1 ? 's' : ''} from the Moon sign. ${
+          planets.length ? `Influenced by ${and(planets)}.` : 'Jupiter and Saturn do not influence it for long.'}`
+      ),
+    },
+  },
 
   /** What a planet adds to the house it is in. */
   gifts: {

@@ -3,8 +3,8 @@ name: Build
 on:
   push:
     branches: [main]
-    tags: ["v*"]
   pull_request:
+  workflow_dispatch: # started by hand, to publish the installers
 
 permissions:
   contents: read
@@ -38,7 +38,7 @@ jobs:
         env:
           IRAHANDA_APP: ${{ matrix.program }}
       - uses: actions/upload-artifact@v7
-        if: github.ref_type == 'tag'
+        if: github.event_name == 'workflow_dispatch'
         with:
           name: ${{ matrix.name }}
           path: |
@@ -64,9 +64,10 @@ jobs:
           name: Android
           path: android/app/build/outputs/bundle/release/app-release.aab
 
-  # Pushing a tag such as v1.0.0 publishes the installers on the Releases page.
+  # Adds the installers to a version that is already on the Releases page. To do it, start this
+  # workflow by hand and choose the tag of the version, for example v1.1.0.
   release:
-    if: github.ref_type == 'tag'
+    if: github.event_name == 'workflow_dispatch' && github.ref_type == 'tag'
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -76,7 +77,7 @@ jobs:
         with:
           path: installers
           merge-multiple: true
-      - run: gh release create "$GITHUB_REF_NAME" installers/*.dmg installers/*.exe --title "Irahanda $GITHUB_REF_NAME" --generate-notes
+      - run: gh release upload "$GITHUB_REF_NAME" installers/*.dmg installers/*.exe
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

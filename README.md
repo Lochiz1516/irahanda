@@ -4,7 +4,7 @@
 
 <h1 align="center">Irahanda</h1>
 
-Irahanda (ඉරහඳ, “Sun and Moon” in Sinhala) draws Vedic birth charts in the Sri Lankan style and reads 15 traditional predictions from them. It runs on Mac and Windows, in English and Sinhala, and needs no internet connection. There is also an Android version, which has not been released yet.
+Irahanda (ඉරහඳ, “Sun and Moon” in Sinhala) draws Vedic birth charts in the Sri Lankan style and reads 15 traditional predictions and the next 12 months from them. It runs on Mac and Windows, in English and Sinhala, and needs no internet connection. There is also an Android version, which has not been released yet.
 
 ![A rashi chart and a navamsa chart in the app](docs/irahanda.png)
 
@@ -13,20 +13,23 @@ Irahanda (ඉරහඳ, “Sun and Moon” in Sinhala) draws Vedic birth charts 
 - Draws the rashi and navamsa charts.
 - Shows the sign, position, nakshatra, pada and house of each planet.
 - Reads 15 traditional predictions from the chart, such as character, career, marriage and the period running now. Each one says which part of the chart it comes from.
+- Shows the next 12 months: the main themes, the dates when the slow planets or the dasha periods change, and what this means for work, money and family.
 - Lists the Vimshottari dasha periods and their sub-periods, and marks the current one.
 - Finds about 50,000 birth places, including small Sri Lankan villages. The names are in English, and 135 Sri Lankan towns can also be typed in Sinhala.
 - Uses the clock time of that place and year. From October 1996 to April 2006, for example, Sri Lanka was 6 hours ahead of UTC, not 5½ as it is today. Ignoring this would move the lagna by about 7 degrees.
-- Saves a five-page PDF report in English or Sinhala, with the predictions, short explanations and a timeline of the dasha periods.
+- Saves a six-page PDF report in English or Sinhala, with the predictions, the next 12 months, short explanations and a timeline of the dasha periods.
 
 Birth details never leave your computer or phone. The [privacy policy](PRIVACY.md) explains this in more detail.
 
 ![The same chart in Sinhala, with dark colours](docs/irahanda-sinhala.png)
 
-![The Android version: the birth details, a chart and the predictions in Sinhala](docs/phone.png)
+![The Android version: the birth details, a chart and the next 12 months in Sinhala](docs/phone.png)
 
 ![The first page of the PDF report, in English and in Sinhala](docs/report.png)
 
 ![The first eight predictions in the PDF report, in English and in Sinhala](docs/predictions.png)
+
+![The next 12 months in the PDF report, in English and in Sinhala](docs/year.png)
 
 ## Install
 
@@ -64,7 +67,9 @@ Tradition gives each part of life to one house of the chart. The career, for exa
 2. **The planets in the house.** Each one adds a quality, such as patience for Saturn.
 3. **The planet that stands for the topic**, such as Venus for love. The app mentions it when it is in a sign that makes it strong or weak.
 
-Character is read from the lagna, feelings from the sign of the Moon, and talents from its nakshatra. What each house and planet stands for follows the Brihat Parashara Hora Shastra, a classic Indian book on astrology. The texts are new and were written for this app.
+Character is read from the lagna, feelings from the sign of the Moon, and talents from its nakshatra. The next 12 months combine two methods. The dasha periods that begin during the year come from the Moon's position at birth. The second method, gochara, follows Jupiter, Saturn and Rahu through the signs, counted from the Moon sign. Jupiter stands for growth and support, Saturn for patience and work. The dates show when the planets move on, not when something will happen.
+
+What each house and planet stands for follows the Brihat Parashara Hora Shastra, a classic Indian book on astrology. The texts are new and were written for this app.
 
 This is a tradition, not science. [Tests have not found](https://en.wikipedia.org/wiki/Astrology_and_science) that astrology can describe a person or predict a life, so the predictions are not facts or advice. They leave out death, illness and divorce on purpose.
 
@@ -85,6 +90,7 @@ The app uses [Electron](https://www.electronjs.org), so the window is a web page
 | `src/core/sky.js` | Finds the planets and the lagna |
 | `src/core/dasha.js` | Works out the dasha periods |
 | `src/core/predictions.js` | Finds what each of the 15 predictions is read from |
+| `src/core/year.js` | Finds the themes and turning points of the next 12 months |
 | `src/core/chart.js` | Checks the birth details and puts the chart together |
 | `src/core/places.js` | Searches the list of places |
 | `src/main.js` | Opens the window and does the work it asks for |
@@ -92,7 +98,7 @@ The app uses [Electron](https://www.electronjs.org), so the window is a web page
 | `src/phone/api.js` | The same three functions for Android, where the page does the work itself |
 | `src/phone/screens.js`, `phone.css` | The separate screens, the tabs and the night sky look of the Android version |
 | `src/ui/` | The window and the PDF report, in both languages |
-| `src/ui/predictions-en.js`, `predictions-si.js` | The words of the predictions, in English and in Sinhala |
+| `src/ui/predictions-en.js`, `predictions-si.js` | The words of the predictions and the next 12 months, in English and in Sinhala |
 | `data/places.json` | The places, made by `scripts/build-places.js` |
 | `android/` | The Android app that shows the page: one Java file for the screen, one for printing |
 
@@ -121,7 +127,7 @@ cd android
 gradle bundleRelease    # make the file for Google Play, in app/build/outputs/bundle/
 ```
 
-After every push, GitHub builds the app on a Mac and on Windows and runs all of these checks. It also builds the Android app, but does not open it. Pushing a tag such as `v1.0.0` publishes the installers for Mac and Windows.
+After every push, GitHub builds the app on a Mac and on Windows and runs all of these checks. It also builds the Android app, but does not open it. Every revision has a number and a note in [CHANGELOG.md](CHANGELOG.md), and its own entry on the [Releases page](https://github.com/Lochiz1516/irahanda/releases).
 
 ## Credits
 

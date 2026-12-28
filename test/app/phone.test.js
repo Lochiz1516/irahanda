@@ -70,7 +70,8 @@ test('draws the same chart as on a computer, on a screen of its own', async () =
 
 test('each tab shows its own part, below the name and above the tabs', async () => {
   await drawSample(page);
-  const parts = ['.charts', '.predictions', '.planets', '.dashas'];
+  assert.equal(await page.locator('.year').isVisible(), false);
+  const parts = ['.charts', '.year', '.planets', '.dashas'];
   for (const [i, part] of parts.entries()) {
     await page.locator('.tabs button').nth(i).click();
     const visible = await page.locator(parts.join()).evaluateAll((all) => (
@@ -161,7 +162,7 @@ async function saveReport() {
   await page.waitForFunction(() => window.printed);
 }
 
-test('gives Android a finished five-page report to print', async () => {
+test('gives Android a finished six-page report to print', async () => {
   await page.fill('#name', 'Nimal');
   await saveReport();
   assert.equal(await page.evaluate(() => window.printed), 'Nimal');
@@ -171,7 +172,34 @@ test('gives Android a finished five-page report to print', async () => {
     const { webContents } = BrowserWindow.getAllWindows()[0];
     return (await webContents.printToPDF({ pageSize: 'A4', printBackground: true })).toString('latin1');
   });
-  assert.equal(pdf.match(/\/Type\s*\/Page\b/g).length, 5);
+  assert.equal(pdf.match(/\/Type\s*\/Page\b/g).length, 6);
+});
+
+test('the next 12 months fit their page in the report, also in later years', async () => {
+  await page.emulateMedia({ media: 'print' });
+  const problems = await page.evaluate(async () => {
+    const { createChart } = await import('../core/chart.js');
+    const { createReport } = await import('./report.js');
+    const { languages } = await import('./text.js');
+    const DAY = 24 * 60 * 60 * 1000;
+    const place = { name: '', region: '', latitude: 6.9355, longitude: 79.8487, timeZone: 'Asia/Colombo' };
+    const report = document.querySelector('#report');
+    const found = [];
+    for (let i = 0; i < 300; i += 1) {
+      const birth = { name: '', date: new Date(Date.UTC(1940, 0, 1) + i * 61.7 * DAY).toISOString().slice(0, 10), time: '10:30' };
+      const chart = createChart({ ...birth, ...place }, Date.UTC(2027, 0, 1) + i * 13.7 * DAY);
+      for (const [code, text] of Object.entries(languages)) {
+        const part = createReport({ birth: { ...birth, place }, chart }, text)[3];
+        report.replaceChildren(part);
+        await document.fonts.load('16px Yaldevi', report.textContent);
+        if (part.scrollHeight > part.clientHeight) found.push(`${birth.date} ${code}, year ${i}`);
+      }
+    }
+    report.replaceChildren();
+    return found;
+  });
+  await page.emulateMedia({ media: null });
+  assert.deepEqual(problems, []);
 });
 
 test('follows the text size of the phone, but not in the report', async () => {

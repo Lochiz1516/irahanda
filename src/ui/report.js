@@ -1,5 +1,5 @@
 /**
- * The PDF report: five A4 pages, in the language of the app.
+ * The PDF report: six A4 pages, in the language of the app.
  *
  * The report is part of the page but only visible when printing. See report.css.
  */
@@ -9,6 +9,7 @@ import {
 } from './parts.js';
 import { predictionList } from './predictions.js';
 import { angle } from './text.js';
+import { yearParts } from './year.js';
 
 const YEAR = 365.25 * 24 * 60 * 60 * 1000;
 const LINE_WIDTH = 174; // mm between the left and right margins, as in report.css
@@ -63,7 +64,7 @@ function timeline(dashas, text) {
     part.style.width = `${width}mm`;
     return part;
   }));
-  line.ariaHidden = 'true'; // the table on page 4 says the same
+  line.ariaHidden = 'true'; // the table of dates says the same
   const today = position(Date.now());
   if (today < 0 || today >= 1) return [line];
   const mark = el('p', 'today', text.today);
@@ -123,6 +124,7 @@ export function createReport(shown, text) {
   const ages = (period) => `${age(period.start)}–${age(period.end)}`;
   const pages = [
     overview(shown, text), ...predictionPages(chart, text),
+    ...(chart.year ? [yearParts(chart, text, 2)] : []),
     planetsAndDates(chart, text, ages), subPeriods(chart, text, ages),
   ];
   const now = new Date();

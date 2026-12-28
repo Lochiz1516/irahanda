@@ -7,6 +7,7 @@ import {
   PLANETS, isRetrograde, lahiriAyanamsa, planetLongitude, risingLongitude,
 } from './sky.js';
 import { localToUtc } from './time.js';
+import { yearAhead } from './year.js';
 
 export const FIRST_YEAR = 1800;
 export const LAST_YEAR = 2100;
@@ -56,8 +57,9 @@ function checkInput({ date, time, latitude, longitude, timeZone }) {
 
 /**
  * @param birth  { date: "1998-04-03", time: "22:15", latitude, longitude, timeZone }
+ * @param now    where "The next 12 months" begins, in milliseconds
  */
-export function createChart(birth) {
+export function createChart(birth, now = Date.now()) {
   checkInput(birth);
   const moment = localToUtc(birth.date, birth.time, birth.timeZone);
   if (!moment) throw new BirthError('skipped-time');
@@ -74,6 +76,7 @@ export function createChart(birth) {
     };
   });
   const moon = planets.find((planet) => planet.id === 'moon');
+  const dashas = vimshottari(moon.longitude, moment.utc);
 
   return {
     utc: moment.utc.getTime(),
@@ -82,8 +85,9 @@ export function createChart(birth) {
     ayanamsa: lahiriAyanamsa(time),
     rising,
     planets,
-    dashas: vimshottari(moon.longitude, moment.utc),
+    dashas,
     predictions: predict(rising, planets),
+    year: yearAhead(moon.sign, dashas, now),
   };
 }
 
