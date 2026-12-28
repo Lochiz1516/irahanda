@@ -7,6 +7,7 @@ import android.graphics.Insets;
 import android.os.Build;
 import android.os.Bundle;
 import android.print.PrintManager;
+import android.view.Gravity;
 import android.view.View;
 import android.view.WindowInsets;
 import android.webkit.JavascriptInterface;
@@ -15,7 +16,11 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.widget.TextView;
+import android.widget.Toast;
 import androidx.webkit.WebViewAssetLoader;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * The Android app: one screen that shows the page from the "assets" folder.
@@ -28,6 +33,9 @@ public final class MainActivity extends Activity {
     /** Not a real website: the app answers this address itself, with its own files. */
     private static final String START =
             "https://appassets.androidplatform.net/assets/src/ui/index.html";
+
+    /** The page uses JavaScript that older versions of Android's web view do not know. */
+    private static final int OLDEST_WEB_VIEW = 92; // from 2021; the Play Store keeps it up to date
 
     private WebView page;
 
@@ -43,9 +51,13 @@ public final class MainActivity extends Activity {
         page.getSettings().setTextZoom(100); // the page enlarges its own text, see phone/api.js
 
         FrameLayout screen = new FrameLayout(this);
-        screen.addView(page);
         setContentView(screen);
         keepClearOfBars(screen);
+        if (webViewVersion() < OLDEST_WEB_VIEW) {
+            screen.addView(updateMessage());
+            return;
+        }
+        screen.addView(page);
 
         // If Android had to stop the app for a while, this brings back the last chart.
         if (saved == null || page.restoreState(saved) == null) page.loadUrl(START);
@@ -55,6 +67,23 @@ public final class MainActivity extends Activity {
     protected void onSaveInstanceState(Bundle state) {
         super.onSaveInstanceState(state);
         page.saveState(state);
+    }
+
+    /** The web view describes itself as, for example, "... Chrome/133.0.6943.137 Mobile ...". */
+    private int webViewVersion() {
+        Matcher chrome = Pattern.compile("Chrome/(\\d+)")
+                .matcher(page.getSettings().getUserAgentString());
+        return chrome.find() ? Integer.parseInt(chrome.group(1)) : OLDEST_WEB_VIEW;
+    }
+
+    private TextView updateMessage() {
+        TextView message = new TextView(this);
+        message.setText(R.string.update_web_view);
+        message.setTextSize(18);
+        message.setGravity(Gravity.CENTER);
+        int space = Math.round(32 * getResources().getDisplayMetrics().density);
+        message.setPadding(space, space, space, space);
+        return message;
     }
 
     /** Since Android 15, an app also gets the space behind the clock, the camera and the keyboard. */
@@ -102,8 +131,12 @@ public final class MainActivity extends Activity {
         @JavascriptInterface
         public boolean print(String name) {
             if (!getPackageManager().hasSystemFeature(PackageManager.FEATURE_PRINTING)) return false;
-            runOnUiThread(() -> getSystemService(PrintManager.class).print(
-                    name, new A4Report(page.createPrintDocumentAdapter(name)), A4Report.PAPER));
+            runOnUiThread(() -> {
+                // The first time, the print screen only says "Select a printer".
+                Toast.makeText(MainActivity.this, R.string.choose_pdf, Toast.LENGTH_LONG).show();
+                getSystemService(PrintManager.class).print(
+                        name, new A4Report(page.createPrintDocumentAdapter(name)), A4Report.PAPER);
+            });
             return true;
         }
     }

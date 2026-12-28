@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ඉරහඳ</string>
+    <string name="choose_pdf">ඉහළින් “PDF ලෙස සුරකින්න” තෝරන්න</string>
+    <string name="update_web_view">ඉරහඳ සඳහා Android System WebView හි අලුත් අනුවාදයක් අවශ්‍යයි.\n\nPlay Store විවෘත කර “Android System WebView” සහ “Google Chrome” යාවත්කාලීන කර, ඉරහඳ නැවත විවෘත කරන්න.</string>
 </resources>

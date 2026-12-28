@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Irahanda</string>
+    <string name="choose_pdf">Choose “Save as PDF” at the top</string>
+    <string name="update_web_view">Irahanda needs a newer version of Android System WebView.\n\nOpen the Play Store, update “Android System WebView” and “Google Chrome”, and then open Irahanda again.</string>
 </resources>
